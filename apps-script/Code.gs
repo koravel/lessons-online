@@ -50,6 +50,7 @@ function doPost(e) {
     }
     sh.appendRow(headers.map(h => row[h] === undefined ? '' : row[h]));
     const r = sh.getLastRow();
+    statusList_(sh, headers.indexOf('Статус') + 1, r);
     sh.getRange(r, headers.indexOf('Час відповіді') + 1).setNumberFormat('dd.MM.yyyy HH:mm:ss');
     if (row['Перевірено']) sh.getRange(r, headers.indexOf('Перевірено') + 1).setNumberFormat('dd.MM.yyyy HH:mm:ss');
     return json_({ ok: true });
@@ -99,6 +100,14 @@ function ensureHeaders_(sh, want) {
   sh.getRange(1, 1, 1, h.length).setValues([h]).setFontWeight('bold');
   sh.setFrozenRows(1);
   return h;
+}
+
+/** Випадний список у колонці «Статус», щоб учитель не помилився в написанні. */
+function statusList_(sh, col, row) {
+  const rule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Нова', 'Перевірено', '⚑ Перевірити вручну', 'Затверджено'], true)
+    .setAllowInvalid(false).build();
+  sh.getRange(row, col).setDataValidation(rule);
 }
 
 function lessonInfo_(lesson) {
