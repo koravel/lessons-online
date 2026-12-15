@@ -143,7 +143,10 @@ function toDate_(v) {
   if (v instanceof Date && !isNaN(v)) return v;
   const m = String(v || '').match(/(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);
   if (!m) return null;
-  return new Date(m[1] + '-' + m[2] + '-' + m[3] + 'T' + ('0' + (m[4] || '23')).slice(-2) + ':' + (m[5] || '59') + ':00+02:00');
+  const ymd = m[1] + '-' + m[2] + '-' + m[3];
+  // Зміщення Києва на цю дату: +02:00 взимку, +03:00 влітку.
+  const off = Utilities.formatDate(new Date(ymd + 'T12:00:00Z'), 'Europe/Kiev', 'XXX');
+  return new Date(ymd + 'T' + ('0' + (m[4] || '23')).slice(-2) + ':' + (m[5] || '59') + ':00' + off);
 }
 
 function autoGrade_(lesson, fields) {
