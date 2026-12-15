@@ -32,8 +32,8 @@ const now=Date.now(),by={};
 const dueTxt=l=>{const d=lessonDue(l);if(!d)return '';return d.getTime()<now?' · термін здачі минув':' · здати до '+esc(lessonOpenText(d.toISOString()))};
 (window.LESSONS||[]).forEach(l=>(by[l.cls]=by[l.cls]||[]).push(l));
 document.getElementById('m').innerHTML=Object.keys(by).sort((a,b)=>a-b).map(c=>'<h2>'+c+' клас</h2>'+by[c].map(l=>
- l.open&&new Date(l.open).getTime()>now
-  ?'<div class="lock"><b>🔒 '+esc(l.title)+'</b><span>'+esc(l.par)+' · відкриється '+esc(lessonOpenText(l.open))+'</span></div>'
+ lessonTime(l.open)&&lessonTime(l.open).getTime()>now
+  ?'<div class="lock"><b>🔒 '+esc(l.title)+'</b><span>'+esc(l.par)+' · відкриється '+esc(lessonOpenText(lessonTime(l.open).toISOString()))+'</span></div>'
   :'<a class="l" href="lessons/'+esc(l.id)+'/"><b>'+esc(l.title)+'</b><span>'+esc(l.par)+dueTxt(l)+'</span></a>').join('')).join('');
 }
 </script>

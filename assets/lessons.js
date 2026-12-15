@@ -9,6 +9,18 @@ window.LESSONS = [
  {cls:8, id:'8-pr9-videofilm', par:'ПР 9', title:'Практична робота 9. Створення відеофільму', open:'2026-12-23T09:25:00+02:00'},
  {cls:8, id:'8-pr10-rozmishchennia', par:'ПР 10', title:'Практична робота 10. Розміщення відеоматеріалів в інтернеті', open:'2026-12-23T12:50:00+02:00'}
 ];
+// Розбирає дату з LESSONS: '2026-12-23T09:25:00+02:00', '2026-12-23 09:25', '2026-12-23', '23.12.2026 09:25'.
+// Час без поясу вважається київським. Неправильний формат → null (урок вважається відкритим, без терміну).
+window.lessonTime = function (s) {
+  if (!s) return null;
+  s = String(s).trim();
+  var m = s.match(/^(\d{2})\.(\d{2})\.(\d{4})(.*)$/);
+  if (m) s = m[3] + '-' + m[2] + '-' + m[1] + m[4];
+  m = s.match(/^(\d{4}-\d{2}-\d{2})(?:[ T](\d{1,2}):(\d{2})(?::\d{2})?)?\s*(Z|[+-]\d{2}:\d{2})?$/);
+  if (!m) return null;
+  var d = new Date(m[1] + 'T' + ('0' + (m[2] || '0')).slice(-2) + ':' + (m[3] || '00') + ':00' + (m[4] || '+02:00'));
+  return isNaN(d) ? null : d;
+};
 window.lessonOpenText = function (iso) {
   const d = new Date(iso);
   return d.toLocaleDateString('uk-UA', {day:'2-digit', month:'2-digit', timeZone:'Europe/Kyiv'}) + ' о ' +
@@ -17,11 +29,10 @@ window.lessonOpenText = function (iso) {
 // Межа здачі за замовчуванням: 19:30 (Київ) напередодні дня наступного уроку — до вечірньої
 // перевірки о 19:40. Урок 16.12 → здати до 22.12 19:30.
 window.lessonDue = function (L) {
-  if (L.due) return new Date(L.due);
-  if (!L.open) return null;
-  var d = new Date(new Date(L.open).getTime() + 6 * 24 * 3600 * 1000);
-  var ymd = d.toLocaleDateString('en-CA', {timeZone:'Europe/Kyiv'});   // YYYY-MM-DD
-  var off = (L.open.match(/([+-]\d{2}:\d{2})$/) || [, '+02:00'])[1];
-  return new Date(ymd + 'T19:30:00' + off);
+  if (L.due) return lessonTime(L.due);
+  var o = lessonTime(L.open);
+  if (!o) return null;
+  var ymd = new Date(o.getTime() + 6 * 24 * 3600 * 1000).toLocaleDateString('en-CA', {timeZone:'Europe/Kyiv'});
+  return lessonTime(ymd + ' 19:30');
 };
 window.LATE_TEXT = 'Час здачі завершився. Ця робота буде перевірятися тільки з індивідуального затвердження викладача.';

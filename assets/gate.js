@@ -17,9 +17,10 @@
     b.textContent = late ? window.LATE_TEXT : 'Здати до ' + window.lessonOpenText(due.toISOString()) + '.';
     m.parentNode.insertBefore(b, m);
   });
-  if (!L.open || /[?&]preview\b/.test(location.search)) return;
-  var t = new Date(L.open).getTime(), left = t - Date.now();
-  if (left <= 0) return;
+  var op = window.lessonTime(L.open);
+  if (!op || /[?&]preview\b/.test(location.search)) return;
+  var left = op.getTime() - Date.now();
+  if (!(left > 0)) return;
   var st = document.createElement('style');
   st.textContent = 'body>*{display:none!important}body>#gate{display:grid!important}';
   document.head.appendChild(st);
@@ -32,7 +33,7 @@
       '<p style="color:#c9cbd4;margin:0 0 18px">Урок ще закритий. Він відкриється <b style="color:#ff8f8a"></b>.</p>' +
       '<a href="../../" style="display:inline-block;background:#e5322d;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Усі уроки</a></div>';
     g.querySelector('h1').textContent = L.title;
-    g.querySelector('b').textContent = window.lessonOpenText(L.open);
+    g.querySelector('b').textContent = window.lessonOpenText(op.toISOString());
     document.body.appendChild(g);
   });
   if (left < 12 * 3600 * 1000) setTimeout(function () { location.reload(); }, left + 1000);
