@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Уроки інформатики</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#16171d,#eceef3);--mute:light-dark(#5b5e6b,#a5a9b6);--rec:#e5322d;--line:light-dark(#e4e4ea,#2b2d36)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif}
+header{background:#16171d;color:#fff;padding:36px max(5vw,16px)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px}
+header p{margin:0;color:#c9cbd4}
+main{max-width:760px;margin:0 auto;padding:20px max(5vw,16px)}
+h2{font-size:22px;margin:24px 0 10px}
+a.l{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+a.l b{display:block;font-size:18px}a.l span{color:var(--mute);font-size:15px}
+a.l:hover,a.l:focus-visible{border-color:var(--rec)}
+</style>
+</head>
+<body>
+<header><h1>Уроки інформатики</h1><p>Відкрийте свій урок і виконуйте кроки по черзі.</p></header>
+<main id="m"></main>
+<script>
+{
+const LESSONS=[
+ {cls:8,id:'8-21-video',title:'Захоплення відео і засоби перетворення відеоформатів',par:'§ 21'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const by={};LESSONS.forEach(l=>(by[l.cls]=by[l.cls]||[]).unshift(l));
+document.getElementById('m').innerHTML=Object.keys(by).sort((a,b)=>a-b).map(c=>'<h2>'+c+' клас</h2>'+by[c].map(l=>'<a class="l" href="lessons/'+esc(l.id)+'/"><b>'+esc(l.title)+'</b><span>'+esc(l.par)+'</span></a>').join('')).join('');
+}
+</script>
+</body>
+</html>

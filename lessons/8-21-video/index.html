@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Захоплення відео і конвертери</title>
+<meta name="claude:search" content="Урок інформатики для 8 класу для самостійної роботи зі смартфона: захоплення відео, програми OBS Studio і HandBrake, конвертування відеоформатів. Учень записує екран телефона, досліджує параметри відеофайлу, конвертує його онлайн і формує звіт для вчителя. Сторінка з кроками, міні-тестами і калькулятором обсягу відео.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#16171d,#eceef3);--mute:light-dark(#5b5e6b,#a5a9b6);--rec:#e5322d;--deep:light-dark(#16171d,#0b0c10);--pale:light-dark(#fff1ee,#2a1716);--line:light-dark(#e4e4ea,#2b2d36);--card:light-dark(#ffffff,#1a1c23);--ok:light-dark(#0b7a3e,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h2{font-size:clamp(28px,5vw,42px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.in{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:16px}.mute{color:var(--mute)}.tag{display:inline-block;background:var(--rec);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:15px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}button{min-height:44px;border-radius:10px;cursor:pointer}:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--deep);color:#f2f2f5}
+#hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#hero h1{font-size:clamp(34px,6.5vw,54px);font-weight:800;color:#fff}
+#hero .meta{color:#c9cbd4}#hero ul{padding-left:1.1em;margin:.4em 0 0;color:#e2e3ea}
+#hero svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.dot{animation:bl 1.2s steps(2) infinite}@keyframes bl{50%{opacity:.15}}
+@media(max-width:700px){#hero .in{grid-template-columns:1fr}#hero svg{max-width:220px}}
+</style>
+<header id="hero" class="band">
+ <div class="in">
+  <div>
+   <span class="tag">Інформатика · 8 клас · § 21</span>
+   <h1>Захоплення відео і засоби перетворення відеоформатів</h1>
+   <p class="meta">Урок для самостійної роботи зі смартфона. Приблизно 40 хвилин.</p>
+   <p class="meta" style="margin-bottom:.2em">Знадобиться:</p>
+   <ul><li>смартфон з інтернетом;</li><li>близько 100 МБ вільного місця;</li><li>будь-який застосунок для малювання (наприклад, Google Keep).</li></ul>
+  </div>
+  <svg viewBox="0 0 300 420" role="img" aria-label="Смартфон записує екран: червона позначка REC і таймер">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#9cc8ff"/></linearGradient></defs>
+   <ellipse cx="150" cy="405" rx="110" ry="10" fill="#000" opacity=".35"/>
+   <rect x="45" y="10" width="210" height="390" rx="32" fill="#2a2c35"/>
+   <rect x="49" y="14" width="202" height="382" rx="29" fill="#3a3d48"/>
+   <rect x="58" y="24" width="184" height="362" rx="22" fill="url(#sky)"/>
+   <path d="M58 300h184v64a22 22 0 0 1-22 22H80a22 22 0 0 1-22-22z" fill="#f5c518"/>
+   <path d="M58 300 Q150 282 242 300" fill="#f5c518"/>
+   <circle cx="190" cy="120" r="26" fill="#fff6c9"/>
+   <path d="M80 190q20-18 40 0q20-18 40 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+   <path d="M120 240 l40 -30 l30 22" fill="none" stroke="#1b2a5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+   <g transform="rotate(-35 205 255)"><rect x="196" y="200" width="16" height="80" rx="4" fill="#ffffff"/><path d="M196 280h16l-8 18z" fill="#ffd2a8"/><path d="M201 291h6l-3 7z" fill="#1b2a5c"/></g>
+   <rect x="110" y="30" width="80" height="22" rx="11" fill="#16171d"/>
+   <rect x="72" y="62" width="112" height="34" rx="17" fill="#16171d" opacity=".88"/>
+   <circle class="dot" cx="92" cy="79" r="8" fill="#e5322d"/>
+   <text x="108" y="85" fill="#fff" font-family="Rubik,sans-serif" font-size="17" font-weight="700">REC 00:27</text>
+  </svg>
+ </div>
+</header>
+
+<style>
+#nav{background:var(--rec);padding:10px max(5vw,16px)}
+#nav div{display:flex;gap:8px;max-width:1080px;margin:0 auto}
+#nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.16);font-size:15px}
+</style>
+<nav id="nav" class="scroll" aria-label="Кроки уроку"><div>
+ <a href="#s1">1. Захоплення</a><a href="#s2">2. Запис екрана</a><a href="#s3">3. Параметри файлу</a><a href="#s4">4. Конвертери</a><a href="#s5">5. Конвертуємо</a><a href="#s6">6. Звіт</a>
+</div></nav>
+
+<style>
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.src div{border:2px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.src b{display:block;font-size:19px;margin-bottom:6px}
+.src .pc,.src .ph{display:block;font-size:15px;margin-top:8px}.src .ph{font-weight:500}
+.src .no{color:var(--rec)}.src .yes{color:var(--ok)}
+@media(max-width:760px){.src{grid-template-columns:1fr}}
+.def{background:var(--pale);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:18px;max-width:none}
+.quiz{margin-top:22px}.q{border-top:1px solid var(--line);padding:14px 0}.q p{font-weight:500;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.q button.r{border-color:var(--ok);color:var(--ok);font-weight:500}.q button.w{border-color:var(--rec);color:var(--rec)}
+.q .fb{font-size:15px;margin-top:6px}
+</style>
+<section id="s1" class="band"><div class="in">
+ <span class="tag">Крок 1 · теорія · 7 хв</span>
+ <h2>Захоплення відео: звідки береться відеофайл</h2>
+ <p class="def"><b>Захоплення відео</b> — процес перетворення відеосигналу із зовнішнього пристрою в цифрову форму з подальшим записом у відеофайл.</p>
+ <p>За джерелом сигналу розрізняють три види захоплення. Порівняйте, як це роблять на комп’ютері і чи можна це зробити на вашому телефоні.</p>
+ <div class="src">
+  <div><b>З аналогового пристрою</b>Запис зі старого телевізора, касетного відеомагнітофона, аналогової відеокамери.<span class="pc mute">Комп’ютер: потрібна спеціальна плата відеозахоплення.</span><span class="ph no">Телефон: ні, тільки ознайомлення.</span></div>
+  <div><b>Із цифрової камери</b>Запис усього, що «бачить» камера, з’єднана з пристроєм.<span class="pc mute">Комп’ютер: вебкамера + програма, наприклад OBS Studio.</span><span class="ph yes">Телефон: так, це звичайна камера.</span></div>
+  <div><b>З екрана</b>Запис усього, що відбувається на екрані або його частині.<span class="pc mute">Комп’ютер: OBS Studio, Icecream Screen Recorder, CamStudio, PowerPoint.</span><span class="ph yes">Телефон: так, вбудований «Запис екрана».</span></div>
+ </div>
+ <h3 style="margin-top:22px">OBS Studio — програма для комп’ютера</h3>
+ <p>OBS Studio — вільна багатоплатформна програма з відкритим кодом. Вона безоплатно і без обмежень дає змогу одночасно захоплювати відео з екрана і вебкамери, звук із мікрофона та програм, компонувати кілька <b>сцен</b> із різних <b>джерел</b> і перемикатися між ними, вести пряму трансляцію на YouTube тощо та зберігати запис у різних форматах.</p>
+ <p>Для телефона OBS Studio немає, але вбудований запис екрана працює за тим самим принципом: <b>джерело</b> (екран, мікрофон) → <b>запис</b> → <b>відеофайл</b>. Саме це ви зараз і зробите.</p>
+ <div class="quiz" id="quiz1"></div>
+</div></section>
+
+<style>
+#s2{background:var(--pale)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs button{border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 18px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;max-width:760px}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 52px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--rec);color:#fff;font-weight:700;display:grid;place-items:center}
+.warn{border-left:5px solid var(--rec);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0;max-width:760px}
+.task{background:var(--card);border-radius:16px;padding:18px;margin-top:18px;border:2px solid var(--line);max-width:760px}
+</style>
+<section id="s2" class="band"><div class="in">
+ <span class="tag">Крок 2 · практика · 10 хв</span>
+ <h2>Запишіть екран свого телефона</h2>
+ <div class="warn"><b>Спершу увімкніть режим «Не турбувати».</b> Інакше в запис потраплять повідомлення з чатів. Не записуйте паролі, листування та чужі фото.</div>
+ <div class="task"><h3>Завдання</h3>
+  <p>Запишіть відео тривалістю <b>20–40 секунд</b>, у якому ви малюєте простий малюнок на тему «Небо України» або «Моя вулиця» (чи на свій розсуд). Малювати можна в Google Keep (кнопка «+» → «Малюнок»), у «Нотатках» або в будь-якому іншому застосунку для малювання. За бажанням коротко прокоментуйте малюнок голосом.</p>
+ </div>
+ <div class="tabs" role="tablist">
+  <button id="tX" role="tab" aria-selected="true" data-t="pX">Xiaomi / Redmi / POCO</button>
+  <button id="tI" role="tab" aria-selected="false" data-t="pI">iPhone</button>
+  <button id="tA" role="tab" aria-selected="false" data-t="pA">Інший Android</button>
+ </div>
+ <div id="pX" role="tabpanel">
+  <ol class="steps">
+   <li>Відкрийте застосунок для малювання і підготуйте полотно, колір, товщину пензля.</li>
+   <li>Проведіть пальцем згори вниз від правого краю, щоб відкрити <b>Центр керування</b>, і натисніть <b>«Запис екрана»</b>. Якщо кнопки немає, натисніть олівець і додайте її. Інший спосіб — застосунок «Запис екрана» (зазвичай у папці «Інструменти»): відкрийте його і натисніть червону кнопку.</li>
+   <li>Звук: у застосунку «Запис екрана» натисніть шестерню → «Джерело звуку» → <b>«Мікрофон»</b>, якщо коментуватимете.</li>
+   <li>Після відліку поверніться в застосунок для малювання і намалюйте малюнок.</li>
+   <li>Зупиніть запис: натисніть плаваючу червону кнопку з таймером на екрані.</li>
+   <li>Відео збережеться в «Галереї» → «Альбоми» → <b>«Записи екрана»</b>. Перегляньте його.</li>
+  </ol>
+ </div>
+ <div id="pA" role="tabpanel" hidden>
+  <ol class="steps">
+   <li>Відкрийте застосунок для малювання і підготуйте полотно, колір, товщину пензля.</li>
+   <li>Двічі проведіть пальцем згори вниз, щоб відкрити панель швидких налаштувань, і знайдіть кнопку <b>«Запис екрана»</b>. Якщо її не видно, натисніть олівець («Змінити») і перетягніть кнопку на панель. На Xiaomi це може бути окремий застосунок «Запис екрана» в папці «Інструменти».</li>
+   <li>У налаштуваннях запису оберіть звук <b>«Мікрофон»</b>, якщо коментуватимете, і натисніть «Почати». Після відліку 3–2–1 запис почнеться.</li>
+   <li>Поверніться в застосунок для малювання і намалюйте малюнок.</li>
+   <li>Зупиніть запис: відкрийте панель згори і натисніть «Зупинити» (або червону кнопку на екрані).</li>
+   <li>Знайдіть відео в «Галереї» або в Google Фото (зазвичай в альбомі «Записи екрана» чи «Знімки екрана»). Перегляньте його.</li>
+  </ol>
+ </div>
+ <div id="pI" role="tabpanel" hidden>
+  <ol class="steps">
+   <li>Відкрийте застосунок для малювання і підготуйте полотно, колір, товщину пензля.</li>
+   <li>Відкрийте <b>Пункт керування</b>: проведіть пальцем униз від правого верхнього кута. Знайдіть кнопку запису екрана (коло в колі). Якщо її немає, додайте: «+» у лівому верхньому куті → «Додати елемент керування» → «Запис екрана».</li>
+   <li>Щоб записати голос, натисніть і втримуйте кнопку запису та увімкніть <b>«Мікрофон»</b>. Потім натисніть «Почати запис».</li>
+   <li>Після відліку поверніться в застосунок і намалюйте малюнок.</li>
+   <li>Зупиніть запис: натисніть червоний індикатор угорі екрана → «Зупинити».</li>
+   <li>Відео збережеться в застосунку «Фото». Перегляньте його.</li>
+  </ol>
+ </div>
+ <p class="mute" style="margin-top:10px">Ви щойно виконали захоплення відео з екрана, як в OBS Studio, тільки засобами телефона.</p>
+</div></section>
+
+<style>
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.where div{border:2px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+@media(max-width:860px){.where{grid-template-columns:1fr}}
+.params{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.params span{background:var(--deep);color:#fff;border-radius:999px;padding:6px 14px;font-size:15px}
+</style>
+<section id="s3" class="band"><div class="in">
+ <span class="tag">Крок 3 · дослідження · 5 хв</span>
+ <h2>Дізнайтеся параметри свого відеофайлу</h2>
+ <p>Знайдіть у властивостях відео й запишіть одразу в звіт (крок 6) такі параметри:</p>
+ <div class="params"><span>формат (MP4, MOV…)</span><span>розмір кадру, напр. 1080×2400</span><span>тривалість, с</span><span>обсяг, МБ</span><span>частота кадрів, кадр/с</span></div>
+ <div class="where">
+  <div><h3>Xiaomi</h3><p>У «Галереї» відкрийте відео, натисніть «Ще» (⋮) → <b>«Деталі»</b>. Там є назва файлу з форматом (наприклад, <b>.mp4</b>), обсяг, розмір кадру і тривалість.</p></div>
+  <div><h3>Інший Android</h3><p>У Google Фото відкрийте відео і проведіть пальцем угору (або ⋮ → «Відомості»): там є обсяг і розмір кадру. Формат видно в кінці назви файлу, наприклад <b>.mp4</b>, у застосунку «Файли» або «Мої файли».</p></div>
+  <div><h3>iPhone</h3><p>У «Фото» відкрийте відео і проведіть угору або натисніть ⓘ. Ви побачите розмір кадру, обсяг (МБ), кодек (H.264 або HEVC) і частоту кадрів.</p></div>
+ </div>
+ <p class="mute" style="margin-top:12px">Не знайшли частоту кадрів? Залиште 30 — це типове значення для запису екрана.</p>
+</div></section>
+
+<style>
+#s4{background:var(--deep);color:#f2f2f5}#s4 .mute{color:#b9bcc8}#s4 .def{background:#2a1716;color:#fff}
+.hb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.hb div{background:#23252f;border-radius:14px;padding:14px;border-top:5px solid var(--rec)}
+.hb b{display:block;font-size:26px;color:var(--rec)}
+@media(max-width:700px){.hb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#s4 .q{border-color:#33353f}#s4 .q button{background:#1b1d26;color:#f2f2f5;border-color:#3a3d48}
+#s4 .q button.r{border-color:#4fd18b;color:#4fd18b}#s4 .q button.w{border-color:#ff6a64;color:#ff6a64}
+#s4 a{color:#ff8f8a}
+</style>
+<section id="s4" class="band"><div class="in">
+ <span class="tag">Крок 4 · теорія · 7 хв</span>
+ <h2>Навіщо перетворювати відеоформати</h2>
+ <p>Різні пристрої та програми мають різні вимоги до формату даних. Для великого екрана бажано мати файл із великими розмірами кадру, а для смартфона вистачить меншого кадру, а отже, і меншого обсягу. Ще приклади: старий комп’ютер може не відтворити відео iPhone у кодеку HEVC, а сайт чи месенджер може не прийняти занадто великий файл.</p>
+ <p class="def"><b>Конвертер</b> — програма, призначена для перекодування медіафайлів (відео- та / або аудіофайлів) з одного формату в інший.</p>
+ <h3>HandBrake — конвертер для комп’ютера</h3>
+ <p class="mute">Вільна багатоплатформна програма. Конвертування в ній — це чотири кроки:</p>
+ <div class="hb">
+  <div><b>1</b>Open Source — вибрати відеофайл</div>
+  <div><b>2</b>Задати параметри нового файлу</div>
+  <div><b>3</b>Save As і To: — назва та папка</div>
+  <div><b>4</b>Start — і чекати, поки індикатор дійде до кінця</div>
+ </div>
+ <h3>Онлайн-конвертери — працюють і на телефоні</h3>
+ <p>Із розвитком хмарних технологій відео можна конвертувати просто в браузері: файл завантажується на сервер, перекодовується там, і ви завантажуєте результат. Безкоштовні версії таких сервісів мають ліміти: кілька конвертацій на день і обмежений розмір файлу.</p>
+ <p><b>Правило безпеки:</b> ваш файл потрапляє на чужий сервер. Не завантажуйте туди відео з людьми без їхньої згоди, листування, документи. Не встановлюйте невідомі застосунки-«конвертери» з купою реклами.</p>
+ <p class="mute">Існують і сервіси штучного інтелекту для роботи з відео та звуком: вони перетворюють мовлення на текст, відокремлюють голос від музики, створюють відео за описом. Їхня якість поки не завжди висока.</p>
+ <div class="quiz" id="quiz2"></div>
+</div></section>
+
+<section id="s5" class="band"><div class="in">
+ <span class="tag">Крок 5 · практика · 8 хв</span>
+ <h2>Конвертуйте свій запис онлайн</h2>
+ <p>Завдання: зробіть копію запису з <b>меншим розміром кадру</b> (наприклад, шириною 480 пікселів) і порівняйте обсяги.</p>
+ <ol class="steps">
+  <li>Відкрийте в браузері телефона сайт <a href="https://cloudconvert.com/mp4-converter">cloudconvert.com/mp4-converter</a> (запасний варіант — <a href="https://www.freeconvert.com/video-converter">freeconvert.com/video-converter</a>). Реєстрація не потрібна.</li>
+  <li>Натисніть <b>Select File</b> (Choose Files) і виберіть свій запис екрана.</li>
+  <li>У списку «Convert to» оберіть <b>MP4</b>.</li>
+  <li>Відкрийте налаштування (кнопка з гайковим ключем або Advanced Settings) і в полі <b>Resolution / Width</b> вкажіть ширину 480 (висота підбереться автоматично).</li>
+  <li>Натисніть <b>Convert</b> і дочекайтеся завершення, потім <b>Download</b>.</li>
+  <li>Знайдіть новий файл у «Завантаженнях» і подивіться його обсяг і розмір кадру. Порівняйте якість обох відео.</li>
+ </ol>
+ <div class="warn"><b>Сайт не працює чи вичерпано ліміт?</b> Надішліть запис самому собі в Telegram («Збережене») або Viber як звичайне відео, а не файлом, і завантажте отримане відео. Месенджер теж його перекодує. Запишіть обсяг і розмір кадру нового файлу.</div>
+</div></section>
+
+<style>
+#s6{background:var(--pale)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+fieldset{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);margin:0}
+legend{font-weight:700;padding:0 6px}
+label{display:block;font-size:15px;color:var(--mute);margin-top:10px}
+input,select,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.wide{grid-column:1/-1}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.res div{background:var(--deep);color:#fff;border-radius:16px;padding:14px}
+.res b{display:block;font-size:clamp(22px,4vw,30px);color:#ff8f8a;line-height:1.1;overflow-wrap:anywhere}
+.res span{font-size:14px;color:#c9cbd4}
+@media(max-width:700px){.res{grid-template-columns:1fr}}
+#send,#copy{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:12px 22px;font-weight:700;font-size:16px;text-decoration:none;margin:0 8px 8px 0}
+#send{background:var(--rec);color:#fff;border:0}#copy{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+#msg{color:var(--rec);font-weight:500;min-height:1.5em;margin:0}
+#out{white-space:pre-wrap;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:15px;margin-top:12px}
+</style>
+<section id="s6" class="band"><div class="in">
+ <span class="tag">Крок 6 · звіт · 5 хв</span>
+ <h2>Заповніть звіт і надішліть учителю</h2>
+ <p>Числа порахуються автоматично. Наприкінці натисніть «Надіслати звіт учителю». Введене зберігається на цьому телефоні.</p>
+ <form class="form" id="f">
+  <fieldset class="wide"><legend>Учень</legend>
+   <div class="row"><div><label for="nm">Прізвище та ім’я</label><input id="nm" autocomplete="name"></div><div><label for="cl">Клас</label><input id="cl" placeholder="8-А"></div></div>
+  </fieldset>
+  <fieldset><legend>Запис екрана (до конвертування)</legend>
+   <label for="f1">Формат</label><input id="f1" placeholder="MP4">
+   <div class="row"><div><label for="w1">Ширина кадру, пікс.</label><input id="w1" inputmode="numeric"></div><div><label for="h1">Висота кадру, пікс.</label><input id="h1" inputmode="numeric"></div></div>
+   <div class="row"><div><label for="t1">Тривалість, с</label><input id="t1" inputmode="decimal"></div><div><label for="fps">Кадрів за секунду</label><input id="fps" inputmode="numeric" value="30"></div></div>
+   <label for="s1v">Обсяг, МБ</label><input id="s1v" inputmode="decimal">
+  </fieldset>
+  <fieldset><legend>Після конвертування</legend>
+   <label for="how">Чим конвертували</label>
+   <select id="how"><option>CloudConvert</option><option>FreeConvert</option><option>Месенджер (Telegram / Viber)</option><option>Інше</option></select>
+   <label for="f2">Формат</label><input id="f2" placeholder="MP4">
+   <div class="row"><div><label for="w2">Ширина кадру, пікс.</label><input id="w2" inputmode="numeric"></div><div><label for="h2">Висота кадру, пікс.</label><input id="h2" inputmode="numeric"></div></div>
+   <label for="s2v">Обсяг, МБ</label><input id="s2v" inputmode="decimal">
+  </fieldset>
+  <fieldset class="wide"><legend>Відповіді на запитання</legend>
+   <label for="a1">1. Із яких пристроїв можна захоплювати відео? Які з цих видів захоплення ви змогли виконати на телефоні?</label><textarea id="a1" rows="3"></textarea>
+   <label for="a2">2. Коли виникає потреба змінити формат відеофайлу? Наведіть свій приклад.</label><textarea id="a2" rows="3"></textarea>
+   <label for="a3">3. Чим відрізняється якість двох ваших відео? Чи помітна різниця на екрані телефона?</label><textarea id="a3" rows="3"></textarea>
+  </fieldset>
+ </form>
+ <div class="res">
+  <div><span>Обсяг без стиснення (24 біти на піксель)</span><b id="raw">—</b><span id="rawn"></span></div>
+  <div><span>Ваш запис менший за нестиснене відео в</span><b id="cr">—</b><span>разів — так працює стиснення (кодек)</span></div>
+  <div><span>Після конвертування обсяг зменшився на</span><b id="red">—</b><span id="redn"></span></div>
+ </div>
+ <p id="msg" aria-live="polite"></p>
+ <button id="send" type="button">Надіслати звіт учителю</button><button id="copy" type="button">Скопіювати звіт</button>
+ <p class="mute" id="sendhint" style="font-size:15px">Перед надсиланням перевірте відповіді. Якщо кнопка не спрацює, скопіюйте звіт і надішліть учителю у Viber.</p>
+ <div id="out" aria-live="polite"></div>
+</div></section>
+
+<footer class="band mute" style="padding-block:24px;font-size:15px"><div class="in">За підручником: Інформатика, 8 клас, О. О. Бондаренко та ін., «Ранок», § 21. Назви кнопок на сайтах і в телефонах різних виробників можуть трохи відрізнятися.</div></footer>
+
+<script src="../../assets/config.js"></script>
+<script>
+{
+const Q1=[
+ {q:'Що таке захоплення відео?',a:['Перетворення відеосигналу із зовнішнього пристрою в цифрову форму із записом у файл','Перегляд відео в медіаплеєрі','Зменшення обсягу відеофайлу для інтернету'],r:0,e:'Саме так звучить означення в підручнику.'},
+ {q:'Що потрібно, щоб оцифрувати запис зі старої аналогової відеокамери?',a:['Конвертер HandBrake','Плата відеозахоплення','Вебкамера'],r:1,e:'Аналоговий сигнал оцифровує спеціальний пристрій — плата відеозахоплення.'},
+ {q:'Який вид захоплення неможливо виконати лише вбудованими засобами смартфона?',a:['З екрана','Із цифрової камери','З аналогового пристрою'],r:2,e:'Для аналогового сигналу потрібне додаткове обладнання.'}];
+const Q2=[
+ {q:'Конвертер — це програма для…',a:['запису екрана','перекодування медіафайлів з одного формату в інший','монтажу відео з кількох фрагментів'],r:1,e:'Наприклад, HandBrake або онлайн-сервіс CloudConvert.'},
+ {q:'Навіщо для смартфона роблять копію відео з меншим розміром кадру?',a:['Файл займає менше місця, а на малому екрані різниця майже непомітна','Смартфони не відтворюють MP4','Щоб додати до відео звук'],r:0,e:'Менший кадр — менший обсяг, швидше завантаження.'},
+ {q:'Який файл безпечно завантажити в онлайн-конвертер?',a:['Відео з однокласниками без їхньої згоди','Запис екрана з вашим малюнком','Запис екрана з особистим листуванням'],r:1,e:'Файл потрапляє на чужий сервер, тому особисте туди не завантажуємо.'}];
+const first={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function quiz(id,data){
+ const box=document.getElementById(id);
+ box.innerHTML='<h3>Перевірте себе</h3>'+data.map((x,i)=>'<div class="q" data-i="'+i+'"><p>'+esc(x.q)+'</p>'+x.a.map((o,j)=>'<button type="button" data-j="'+j+'">'+esc(o)+'</button>').join('')+'<div class="fb"></div></div>').join('');
+ box.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const q=b.closest('.q'),x=data[+q.dataset.i],j=+b.dataset.j;
+  q.querySelectorAll('button').forEach(k=>k.classList.remove('r','w'));
+  const k=id+'-'+q.dataset.i;if(!(k in first)){first[k]=j===x.r;try{localStorage.setItem('v8-lesson21-q',JSON.stringify(first))}catch(e){}}
+  b.classList.add(j===x.r?'r':'w');
+  q.querySelector('.fb').textContent=j===x.r?'Правильно. '+x.e:'Ще раз подумайте.';
+ });
+}
+try{Object.assign(first,JSON.parse(localStorage.getItem('v8-lesson21-q')||'{}'))}catch(e){}
+quiz('quiz1',Q1);quiz('quiz2',Q2);
+
+const tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(k=>{const on=k===t;k.setAttribute('aria-selected',on);document.getElementById(k.dataset.t).hidden=!on;});}));
+if(/iPhone|iPad/.test(navigator.userAgent))document.getElementById('tI').click();
+
+const ids=['nm','cl','f1','w1','h1','t1','fps','s1v','how','f2','w2','h2','s2v','a1','a2','a3'];
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:null};
+const fmt=(v,d)=>v.toLocaleString('uk-UA',{maximumFractionDigits:d});
+const KEY='v8-lesson21';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
+let calc={};
+function upd(){
+ try{const s={};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+ const w=num('w1'),h=num('h1'),t=num('t1'),f=num('fps'),s1=num('s1v'),s2=num('s2v');
+ calc={};
+ if(w&&h&&t&&f){
+  const mb=w*h*3*f*t/1048576;calc.raw=mb;
+  $('raw').textContent=mb>=1024?fmt(mb/1024,1)+' ГБ':fmt(mb,0)+' МБ';
+  $('rawn').textContent=fmt(w,0)+'×'+fmt(h,0)+'×3 байти × '+fmt(f,0)+' кадр/с × '+fmt(t,1)+' с';
+  if(s1){calc.cr=mb/s1;$('cr').textContent=fmt(mb/s1,0)}else $('cr').textContent='—';
+ }else{$('raw').textContent='—';$('rawn').textContent='заповніть кадр, тривалість і частоту';$('cr').textContent='—'}
+ if(s1&&s2){calc.red=(1-s2/s1)*100;$('red').textContent=fmt(calc.red,0)+' %';$('redn').textContent=fmt(s1,1)+' МБ → '+fmt(s2,1)+' МБ'}else{$('red').textContent='—';$('redn').textContent='введіть обидва обсяги'}
+}
+$('f').addEventListener('input',upd);$('f').addEventListener('change',upd);$('f').addEventListener('submit',e=>e.preventDefault());upd();
+
+// Адреса збирача звітів задається в assets/config.js (window.REPORT_URL). Без неї кнопка прихована.
+const LESSON='8-21-video';
+const REPORT_URL=window.REPORT_URL||'';
+function parts(){
+ const v=i=>$(i).value.trim()||'—';
+ const n=Object.keys(first).length,ok=Object.values(first).filter(Boolean).length;
+ const c=[];
+ if(calc.raw)c.push('без стиснення '+fmt(calc.raw,0)+' МБ'+(calc.cr?', стиснення в '+fmt(calc.cr,0)+' разів':''));
+ if(calc.red!=null)c.push('після конвертування −'+fmt(calc.red,0)+' %');
+ return {nm:v('nm'),cl:v('cl'),
+  before:v('f1')+', '+v('w1')+'×'+v('h1')+' пікс., '+v('t1')+' с, '+v('fps')+' кадр/с, '+v('s1v')+' МБ',
+  after:v('how')+': '+v('f2')+', '+v('w2')+'×'+v('h2')+' пікс., '+v('s2v')+' МБ',
+  calc:c.join('; ')||'—',test:ok+' з 6 з першої спроби'+(n<6?' (відповідей: '+n+')':''),
+  a1:v('a1'),a2:v('a2'),a3:v('a3')};
+}
+if(!REPORT_URL){$('send').hidden=true;$('sendhint').hidden=true}
+$('send').addEventListener('click',async()=>{
+ if(!$('nm').value.trim()||!$('cl').value.trim()){$('msg').textContent='Вкажіть прізвище, ім’я та клас угорі звіту.';$('nm').focus();return}
+ const p=parts(),b=$('send');
+ const fields={'Клас':p.cl,'ПІ':p.nm,'До конвертування':p.before,'Після конвертування':p.after,'Розрахунки':p.calc,'Тест':p.test,'Відповідь 1':p.a1,'Відповідь 2':p.a2,'Відповідь 3':p.a3};
+ b.disabled=true;b.textContent='Надсилаю…';$('msg').textContent='';
+ try{
+  await fetch(REPORT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lesson:LESSON,fields})});
+  const t=new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+  $('msg').style.color='var(--ok)';$('msg').textContent='Звіт надіслано о '+t+'. Дякую!';b.textContent='Надіслати ще раз';
+ }catch(e){$('msg').style.color='';$('msg').textContent='Не вдалося надіслати. Перевірте інтернет або скопіюйте звіт і надішліть у Viber.';b.textContent='Надіслати звіт учителю'}
+ b.disabled=false;
+});
+function report(){
+ const p=parts();
+ return ['Інформатика, 8 клас. § 21. Захоплення відео і конвертування','Учень: '+p.nm+', '+p.cl,'',
+  'Запис екрана: '+p.before,'Після конвертування: '+p.after,'Розрахунки: '+p.calc,'Тест: '+p.test,'',
+  '1. '+p.a1,'2. '+p.a2,'3. '+p.a3].join('\n');
+}
+$('copy').addEventListener('click',async()=>{
+ const t=report();$('out').textContent=t;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопійовано ✓'}
+ catch(e){$('copy').textContent='Виділіть текст нижче і скопіюйте';const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ setTimeout(()=>$('copy').textContent='Скопіювати звіт',2500);
+});
+}
+</script>
+</body>
+</html>
