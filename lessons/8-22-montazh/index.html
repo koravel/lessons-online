@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Монтаж відеоролика на телефоні</title>
+<meta name="claude:search" content="Урок інформатики для 8 класу в класі зі смартфонами: побудова аудіо- та відеоряду, монтаж у VN Video Editor, титри, переходи, музика, експорт у різних роздільностях і розміщення ролика на Google Диску за посиланням. Сторінка з кроками, міні-тестами і звітом для вчителя.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#16171d,#eceef3);--mute:light-dark(#5b5e6b,#a5a9b6);--rec:#e5322d;--deep:light-dark(#16171d,#0b0c10);--pale:light-dark(#fff1ee,#2a1716);--line:light-dark(#e4e4ea,#2b2d36);--card:light-dark(#ffffff,#1a1c23);--ok:light-dark(#0b7a3e,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h2{font-size:clamp(28px,5vw,42px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.in{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:16px}.mute{color:var(--mute)}.tag{display:inline-block;background:var(--rec);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:15px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}button{min-height:44px;border-radius:10px;cursor:pointer}:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--deep);color:#f2f2f5}
+#hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#hero h1{font-size:clamp(32px,6vw,52px);font-weight:800;color:#fff}
+#hero .meta{color:#c9cbd4}#hero ul{padding-left:1.1em;margin:.4em 0 0;color:#e2e3ea}
+#hero svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.ph{animation:mv 4s linear infinite}@keyframes mv{from{transform:translateX(0)}to{transform:translateX(150px)}}
+@media(max-width:700px){#hero .in{grid-template-columns:1fr}#hero svg{max-width:230px}}
+</style>
+<header id="hero" class="band">
+ <div class="in">
+  <div>
+   <span class="tag">Інформатика · 8 клас · § 22–23</span>
+   <h1>Побудова аудіо- та відеоряду. Розміщення відеокліпу в інтернеті</h1>
+   <p class="meta">Урок у класі: працюємо зі смартфона разом з учителем.</p>
+   <p class="meta" style="margin-bottom:.2em">Знадобиться:</p>
+   <ul><li>встановлений застосунок <b>VN Video Editor</b> (App Store / Google Play);</li><li>Google Диск (застосунок або сайт);</li><li>близько 300 МБ вільного місця.</li></ul>
+  </div>
+  <svg viewBox="0 0 300 420" role="img" aria-label="Смартфон з відеоредактором: екран перегляду і монтажний стіл з доріжками відео, тексту та музики">
+   <ellipse cx="150" cy="405" rx="110" ry="10" fill="#000" opacity=".35"/>
+   <rect x="45" y="10" width="210" height="390" rx="32" fill="#2a2c35"/>
+   <rect x="49" y="14" width="202" height="382" rx="29" fill="#3a3d48"/>
+   <rect x="58" y="24" width="184" height="362" rx="22" fill="#121318"/>
+   <rect x="66" y="48" width="168" height="120" rx="8" fill="#3b82f6"/>
+   <path d="M66 140 Q120 112 170 136 T234 128 V160 a8 8 0 0 1 -8 8 H74 a8 8 0 0 1 -8 -8z" fill="#1f9d55"/>
+   <circle cx="200" cy="78" r="14" fill="#fff6c9"/>
+   <text x="150" y="100" fill="#fff" font-family="Rubik,sans-serif" font-size="15" font-weight="800" text-anchor="middle">НАШ КЛАС</text>
+   <rect x="110" y="30" width="80" height="12" rx="6" fill="#16171d"/>
+   <text x="70" y="190" fill="#a5a9b6" font-family="Rubik,sans-serif" font-size="11">00:04 / 00:18</text>
+   <g>
+    <rect x="66" y="210" width="40" height="44" rx="5" fill="#e5322d"/><rect x="108" y="210" width="56" height="44" rx="5" fill="#f08a3a"/><rect x="166" y="210" width="34" height="44" rx="5" fill="#e5322d"/><rect x="202" y="210" width="32" height="44" rx="5" fill="#f08a3a"/>
+    <rect x="103" y="226" width="10" height="12" rx="2" fill="#fff"/><rect x="161" y="226" width="10" height="12" rx="2" fill="#fff"/>
+    <rect x="66" y="262" width="46" height="18" rx="4" fill="#c084fc"/><text x="72" y="275" fill="#16171d" font-family="Rubik,sans-serif" font-size="11" font-weight="700">T назва</text>
+    <rect x="66" y="288" width="168" height="26" rx="5" fill="#1f9d55" opacity=".9"/>
+    <path d="M70 301 q4 -8 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#eafff2" stroke-width="2"/>
+   </g>
+   <g class="ph"><rect x="78" y="202" width="3" height="120" fill="#fff"/></g>
+   <text x="66" y="346" fill="#a5a9b6" font-family="Rubik,sans-serif" font-size="11">відео · текст · музика</text>
+  </svg>
+ </div>
+</header>
+
+<style>
+#nav{background:var(--rec);padding:10px max(5vw,16px)}
+#nav div{display:flex;gap:8px;max-width:1080px;margin:0 auto}
+#nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.16);font-size:15px}
+</style>
+<nav id="nav" class="scroll" aria-label="Кроки уроку"><div>
+ <a href="#s1">1. Теорія</a><a href="#s2">2. Знімаємо</a><a href="#s3">3. Монтаж</a><a href="#s4">4. Переходи і звук</a><a href="#s5">5. Експорт</a><a href="#s6">6. Google Диск</a><a href="#s7">7. Звіт</a>
+</div></nav>
+
+<style>
+.def{background:var(--pale);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:18px;max-width:none}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.terms div{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.terms b{display:block;font-size:18px;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none;counter-reset:f}
+.flow li{counter-increment:f;background:var(--deep);color:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-size:15px;display:flex;align-items:center;gap:8px}
+.flow li::before{content:counter(f);background:var(--rec);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:700;flex:none}
+.quiz{margin-top:22px}.q{border-top:1px solid var(--line);padding:14px 0}.q p{font-weight:500;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.q button.r{border-color:var(--ok);color:var(--ok);font-weight:500}.q button.w{border-color:var(--rec);color:var(--rec)}
+.q .fb{font-size:15px;margin-top:6px}
+</style>
+<section id="s1" class="band"><div class="in">
+ <span class="tag">Крок 1 · теорія</span>
+ <h2>З чого складається відеофільм</h2>
+ <p class="def"><b>Відеоредактор</b> — програма для створення, редагування та монтування відеофайлів з окремих відеофрагментів.</p>
+ <div class="terms">
+  <div><b>Кліп</b>Відео-, аудіофрагмент або зображення, розташоване на доріжці монтажного столу.</div>
+  <div><b>Монтажний стіл</b>Нижня частина вікна редактора з часовою шкалою, де з кліпів складають фільм.</div>
+  <div><b>Доріжка</b>Рядок монтажного столу: окремо для відео, тексту, музики.</div>
+  <div><b>Титри</b>Написи на початку, наприкінці фільму або поверх фрагмента.</div>
+  <div><b>Перехід</b>Плавна зміна одного кліпу іншим замість різкого стику.</div>
+ </div>
+ <h3>Сім кроків створення відеофільму</h3>
+ <ol class="flow"><li>Імпорт фрагментів</li><li>Редагування (обрізати, розділити)</li><li>Побудова відеоряду</li><li>Переходи та ефекти</li><li>Титри</li><li>Звуковий супровід</li><li>Експорт у відеофайл</li></ol>
+ <p>Порядок кроків можна змінювати, але кожному треба приділити увагу. У підручнику це робиться в OpenShot на комп’ютері, а ми працюватимемо у <b>VN Video Editor</b> на телефоні: інструменти ті самі, тільки під пальці. Проєкт у VN зберігається автоматично. Як і файл проєкту OpenShot, він не містить самих відео, тому знятих кліпів з галереї не видаляйте.</p>
+ <div class="quiz" id="quiz1"></div>
+</div></section>
+
+<style>
+#s2{background:var(--pale)}
+.warn{border-left:5px solid var(--rec);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0;max-width:760px}
+.task{background:var(--card);border-radius:16px;padding:18px;margin-top:14px;border:2px solid var(--line);max-width:760px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;max-width:760px}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 52px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--rec);color:#fff;font-weight:700;display:grid;place-items:center}
+</style>
+<section id="s2" class="band"><div class="in">
+ <span class="tag">Крок 2 · знімаємо</span>
+ <h2>Зніміть матеріал для ролика</h2>
+ <div class="task"><h3>Завдання</h3><p>Зніміть <b>3–4 короткі кліпи по 3–5 секунд</b> на тему «Наш клас», «Моя парта» або «Вид із вікна». Тримайте телефон однаково в усіх кліпах: або вертикально, або горизонтально.</p></div>
+ <div class="warn"><b>Правила зйомки.</b> Знімайте однокласників лише з їхньої згоди. У кадр не мають потрапляти документи, екрани з особистими даними, номери телефонів. Не хоче людина бути в кадрі — знімайте предмети, руки, краєвид.</div>
+</div></section>
+
+<section id="s3" class="band"><div class="in">
+ <span class="tag">Крок 3 · монтаж (вправа 22)</span>
+ <h2>Побудуйте відеоряд і додайте титри</h2>
+ <ol class="steps">
+  <li>Відкрийте VN і натисніть <b>«+» → «Новий проєкт»</b>. Позначте свої кліпи в тому порядку, у якому вони мають іти у фільмі, і натисніть стрілку «Далі». Кліпи з’являться на монтажному столі.</li>
+  <li>Перегляньте відеоряд кнопкою відтворення. Порядок змінюють так: утримуйте кліп пальцем і перетягніть його.</li>
+  <li><b>Обрізати:</b> торкніться кліпу, щоб він виділився, і перетягніть його білий край. <b>Розділити:</b> поставте білу лінію-курсор у потрібне місце й натисніть «Розділити» (ножиці). Зайвий шматок виділіть і видаліть.</li>
+  <li><b>Титри на початку.</b> Поставте курсор на початок, натисніть <b>«Текст» (T)</b>, виберіть стиль і впишіть назву фільму. Тривалість титрів змінюють, перетягуючи край фіолетової смужки.</li>
+  <li><b>Титри наприкінці.</b> Так само додайте в кінець текст «Автор: ваше ім’я, 16.12.2026».</li>
+  <li><b>Музика.</b> Поставте курсор на початок, натисніть <b>«Музика»</b>, виберіть трек із вбудованої бібліотеки VN і додайте. Музика ляже окремою доріжкою під відео. Довгу музику обріжте по кінцю фільму.</li>
+ </ol>
+ <p class="mute">Назви кнопок можуть трохи відрізнятися залежно від версії VN і мови. Шукайте за значками: «+», T, нота, ножиці.</p>
+</div></section>
+
+<section id="s4" class="band" style="background:var(--pale)"><div class="in">
+ <span class="tag">Крок 4 · переходи і звук (вправа 23)</span>
+ <h2>Зробіть фільм плавним</h2>
+ <ol class="steps">
+  <li><b>Переходи.</b> Між кліпами на монтажному столі є маленькі квадратики. Торкніться квадратика, виберіть перехід (наприклад, розчинення) і застосуйте. Додайте переходи між усіма кліпами.</li>
+  <li><b>Вимкніть власний звук</b> хоча б одного кліпу: виділіть кліп → «Гучність» → 0. Так у фільмі звучатиме лише музика.</li>
+  <li><b>Плавна поява й згасання музики.</b> Виділіть доріжку музики → «Гучність» → увімкніть появу на початку та згасання наприкінці (fade in / fade out) на 1–2 с.</li>
+  <li>Перегляньте весь фільм від початку. Фільм не має обриватися раптово: титри й музика закінчуються разом із відео.</li>
+ </ol>
+</div></section>
+
+<style>
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0;max-width:760px}
+.cmp div{border-radius:14px;padding:16px;background:var(--deep);color:#fff}
+.cmp b{display:block;font-size:26px;color:#ff8f8a}
+</style>
+<section id="s5" class="band"><div class="in">
+ <span class="tag">Крок 5 · експорт</span>
+ <h2>Збережіть фільм у двох роздільностях</h2>
+ <ol class="steps">
+  <li>Натисніть кнопку <b>експорту</b> вгорі праворуч (стрілка вгору або «Експорт»).</li>
+  <li>Виберіть роздільність <b>1080p</b> і збережіть фільм. <b>Не згортайте VN</b>, поки триває експорт, інакше він перерветься.</li>
+  <li>Повторіть експорт, тепер із роздільністю <b>540p</b>.</li>
+  <li>Знайдіть обидва файли в галереї і подивіться їхній обсяг: Xiaomi — «Галерея» → «Ще» → «Деталі»; iPhone — «Фото» → ⓘ. Запишіть обсяги у звіт (крок 7).</li>
+ </ol>
+ <div class="cmp"><div><b>1080p</b>1920×1080: для великого екрана, файл більший</div><div><b>540p</b>960×540: для телефона й надсилання, файл менший</div></div>
+ <p class="mute">Пригадайте § 19–21: менший розмір кадру — менше даних, тому й обсяг файлу менший. Саме тому для надсилання беремо 540p.</p>
+</div></section>
+
+<style>
+#s6{background:var(--deep);color:#f2f2f5}#s6 .mute{color:#b9bcc8}#s6 .warn{background:#1b1d26;color:#f2f2f5}
+#s6 ol.steps li::before{background:var(--rec)}
+#s6 .q{border-color:#33353f}#s6 .q button{background:#1b1d26;color:#f2f2f5;border-color:#3a3d48}
+#s6 .q button.r{border-color:#4fd18b;color:#4fd18b}#s6 .q button.w{border-color:#ff6a64;color:#ff6a64}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.ways div{background:#23252f;border-radius:14px;padding:16px;border-top:5px solid var(--rec)}
+@media(max-width:700px){.ways,.cmp{grid-template-columns:1fr}}
+</style>
+<section id="s6" class="band"><div class="in">
+ <span class="tag">Крок 6 · розміщення</span>
+ <h2>Поділіться фільмом через Google Диск</h2>
+ <div class="ways">
+  <div><h3>Хмарний диск</h3>Google Диск, OneDrive. Файл бачать лише ті, кому ви надіслали посилання. Так робимо на уроці.</div>
+  <div><h3>Відеосервіси й соцмережі</h3>YouTube, Vimeo, Instagram. Відео можуть побачити, коментувати й поширювати будь-хто. На уроці нічого не публікуємо.</div>
+ </div>
+ <ol class="steps">
+  <li>Відкрийте <b>Google Диск</b> (застосунок або drive.google.com у браузері) і натисніть <b>«+» → «Завантажити»</b>. Виберіть фільм у <b>540p</b>.</li>
+  <li>Коли файл завантажиться, натисніть ⋮ біля нього → <b>«Поділитися»</b> або «Керувати доступом».</li>
+  <li>У розділі «Загальний доступ» виберіть <b>«Усі, хто має посилання»</b> і роль <b>«Читач»</b>.</li>
+  <li>Натисніть <b>«Копіювати посилання»</b> і вставте його у звіт.</li>
+ </ol>
+ <div class="warn"><b>Ніколи не публікуйте</b> відео з однокласниками у відкритий доступ без їхньої згоди. Навіть посилання на Диск надсилайте лише тим, кому довіряєте.</div>
+ <div class="quiz" id="quiz2"></div>
+</div></section>
+
+<style>
+#s7{background:var(--pale)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+fieldset{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);margin:0}
+legend{font-weight:700;padding:0 6px}
+label{display:block;font-size:15px;color:var(--mute);margin-top:10px}
+input,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.wide{grid-column:1/-1}
+.chk label{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;min-height:40px;margin:4px 0}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--rec)}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.res div{background:var(--deep);color:#fff;border-radius:16px;padding:14px}
+.res b{display:block;font-size:clamp(22px,4vw,30px);color:#ff8f8a;line-height:1.1}
+.res span{font-size:14px;color:#c9cbd4}
+@media(max-width:700px){.res{grid-template-columns:1fr}}
+#send,#copy{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:12px 22px;font-weight:700;font-size:16px;text-decoration:none;margin:0 8px 8px 0}
+#send{background:var(--rec);color:#fff;border:0}#copy{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+#msg{color:var(--rec);font-weight:500;min-height:1.5em;margin:0}#msg a{color:inherit}
+#out{white-space:pre-wrap;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:15px;margin-top:12px}
+#out:empty{display:none}
+</style>
+<section id="s7" class="band"><div class="in">
+ <span class="tag">Крок 7 · звіт</span>
+ <h2>Заповніть звіт і надішліть учителю</h2>
+ <p>Введене зберігається на цьому телефоні. Наприкінці натисніть «Надіслати звіт учителю».</p>
+ <form class="form" id="f">
+  <fieldset class="wide"><legend>Учень</legend>
+   <div class="row"><div><label for="nm">Прізвище та ім’я</label><input id="nm" autocomplete="name"></div><div><label for="cl">Клас</label><input id="cl" placeholder="8-А"></div></div>
+  </fieldset>
+  <fieldset><legend>Ролик</legend>
+   <label for="lnk">Посилання на ролик (Google Диск)</label><input id="lnk" type="url" inputmode="url" placeholder="https://drive.google.com/…">
+   <p id="lnkw" class="mute" style="font-size:14px;margin:6px 0 0"></p>
+   <div class="row"><div><label for="s1080">Обсяг 1080p, МБ</label><input id="s1080" inputmode="decimal"></div><div><label for="s540">Обсяг 540p, МБ</label><input id="s540" inputmode="decimal"></div></div>
+  </fieldset>
+  <fieldset class="chk"><legend>Що я використав(-ла)</legend><div id="chk"></div></fieldset>
+  <fieldset class="wide"><legend>Відповіді на запитання</legend>
+   <label for="a1">1. Опишіть, як ви будували відеоряд: які кліпи, у якому порядку і що з ними зробили (обрізали, розділили, вимкнули звук тощо).</label><textarea id="a1" rows="3"></textarea>
+   <label for="a2">2. Порівняйте два способи поширення відео: хмарний диск за посиланням і публікація на YouTube. Які переваги й ризики кожного?</label><textarea id="a2" rows="3"></textarea>
+  </fieldset>
+ </form>
+ <div class="res">
+  <div><span>Файл 540p менший за 1080p у</span><b id="ratio">—</b><span id="ration">введіть обидва обсяги</span></div>
+  <div><span>Виконано пунктів чек-листа</span><b id="cnt">0 з 6</b><span>титри, перехід, музика, звук</span></div>
+ </div>
+ <p id="msg" aria-live="polite"></p>
+ <button id="send" type="button">Надіслати звіт учителю</button><button id="copy" type="button">Скопіювати звіт</button>
+ <p class="mute" id="sendhint" style="font-size:15px">Якщо кнопка не спрацює, скопіюйте звіт і надішліть учителю у Viber.</p>
+ <div id="out" aria-live="polite"></div>
+</div></section>
+
+<footer class="band mute" style="padding-block:24px;font-size:15px"><div class="in">За підручником: Інформатика, 8 клас, О. О. Бондаренко та ін., «Ранок», § 22–23, вправи 22–23. Відгуки на роботи — на сторінці <a href="../../check/">«Мої результати»</a>.</div></footer>
+
+<script src="../../assets/config.js"></script>
+<script>
+{
+const LESSON='8-22-montazh',KEY='v8-lesson22',QKEY='v8-lesson22-q';
+const REPORT_URL=window.REPORT_URL||'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const first={};try{Object.assign(first,JSON.parse(localStorage.getItem(QKEY)||'{}'))}catch(e){}
+
+const Q1=[
+ {q:'Що таке кліп?',a:['Відео-, аудіофрагмент або зображення на доріжці монтажного столу','Готовий відеофайл після експорту','Напис на початку фільму'],r:0,e:'Так, кліпи — це «цеглинки», з яких складають фільм.'},
+ {q:'Навіщо між кліпами додають переходи?',a:['Щоб зменшити обсяг файлу','Щоб один кліп змінювався іншим плавно, а не різко','Щоб вимкнути звук кліпу'],r:1,e:'Переходи роблять фільм професійнішим і приємнішим для перегляду.'},
+ {q:'Що зберігає файл проєкту відеоредактора (наприклад, .osp в OpenShot)?',a:['Усі відео- й аудіодані фільму','Лише готовий фільм у форматі MP4','Інформацію про файли та монтаж, але не самі відео- й аудіодані'],r:2,e:'Тому вихідні кліпи видаляти не можна: без них проєкт не відкриється.'}];
+const Q2=[
+ {q:'Чому фільм у 540p займає менше місця, ніж у 1080p?',a:['У нього менший розмір кадру, отже менше даних','У ньому немає звуку','Він коротший за часом'],r:0,e:'Тривалість та сама, а пікселів у кадрі приблизно в 4 рази менше.'},
+ {q:'Як безпечніше поширити ролик, де є однокласники?',a:['Опублікувати на YouTube для всіх','Розмістити на хмарному диску з доступом за посиланням і надіслати лише вчителю','Виставити в соцмережі з хештегом школи'],r:1,e:'Доступ за посиланням бачать лише ті, кому ви його дали.'},
+ {q:'Як зробити, щоб у фільмі звучала лише музика, без звуку з кліпу?',a:['Видалити кліп','Встановити гучність кліпу 0','Додати перехід'],r:1,e:'У підручнику це «Гучність → Рівень 0 %», у VN — гучність кліпу 0.'}];
+function quiz(id,data){
+ const box=$(id);
+ box.innerHTML='<h3>Перевірте себе</h3>'+data.map((x,i)=>'<div class="q" data-i="'+i+'"><p>'+esc(x.q)+'</p>'+x.a.map((o,j)=>'<button type="button" data-j="'+j+'">'+esc(o)+'</button>').join('')+'<div class="fb"></div></div>').join('');
+ box.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const q=b.closest('.q'),x=data[+q.dataset.i],j=+b.dataset.j;
+  const k=id+'-'+q.dataset.i;if(!(k in first)){first[k]=j===x.r;try{localStorage.setItem(QKEY,JSON.stringify(first))}catch(e){}}
+  q.querySelectorAll('button').forEach(k=>k.classList.remove('r','w'));
+  b.classList.add(j===x.r?'r':'w');
+  q.querySelector('.fb').textContent=j===x.r?'Правильно. '+x.e:'Ще раз подумайте.';
+ });
+}
+quiz('quiz1',Q1);quiz('quiz2',Q2);
+
+const CHK=['титри на початку','титри в кінці','перехід','музика','поява/згасання музики','вимкнено звук кліпу'];
+$('chk').innerHTML=CHK.map((c,i)=>'<label><input type="checkbox" id="c'+i+'"> '+esc(c)+'</label>').join('');
+
+const ids=['nm','cl','lnk','s1080','s540','a1','a2'];
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});(s.chk||[]).forEach(i=>{const c=$('c'+i);if(c)c.checked=true})}catch(e){}
+const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>0?v:null};
+const fmt=(v,d)=>v.toLocaleString('uk-UA',{maximumFractionDigits:d});
+const used=()=>CHK.map((c,i)=>$('c'+i).checked?i:-1).filter(i=>i>=0);
+function upd(){
+ try{const s={chk:used()};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+ const a=num('s1080'),b=num('s540');
+ if(a&&b){$('ratio').textContent=fmt(a/b,1)+' раза';$('ration').textContent=fmt(a,1)+' МБ → '+fmt(b,1)+' МБ'}else{$('ratio').textContent='—';$('ration').textContent='введіть обидва обсяги'}
+ $('cnt').textContent=used().length+' з 6';
+ const l=$('lnk').value.trim();
+ $('lnkw').textContent=l&&!/^https:\/\/(drive|docs)\.google\.com\//.test(l)?'Схоже, це не посилання на Google Диск. Перевірте його.':'';
+}
+$('f').addEventListener('input',upd);$('f').addEventListener('change',upd);$('f').addEventListener('submit',e=>e.preventDefault());upd();
+
+function myCode(){let c='';try{c=localStorage.getItem('student-code')||''}catch(e){}
+ if(!/^[A-Z0-9]{6}$/.test(c)){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(6));c=[...r].map(x=>A[x%32]).join('');try{localStorage.setItem('student-code',c)}catch(e){}}
+ return c}
+function parts(){
+ const v=i=>$(i).value.trim()||'—';
+ const n=Object.keys(first).length,ok=Object.values(first).filter(Boolean).length;
+ const a=num('s1080'),b=num('s540');
+ return {cl:v('cl'),nm:v('nm'),lnk:v('lnk'),used:used().map(i=>CHK[i]).join('; ')||'—',
+  sizes:'1080p: '+v('s1080')+' МБ; 540p: '+v('s540')+' МБ'+(a&&b?'; менший у '+fmt(a/b,1)+' раза':''),
+  test:ok+' з 6 з першої спроби'+(n<6?' (відповідей: '+n+')':''),a1:v('a1'),a2:v('a2')};
+}
+if(!REPORT_URL){$('send').hidden=true;$('sendhint').hidden=true}
+$('send').addEventListener('click',async()=>{
+ if(!$('nm').value.trim()||!$('cl').value.trim()){$('msg').style.color='';$('msg').textContent='Вкажіть прізвище, ім’я та клас угорі звіту.';$('nm').focus();return}
+ const p=parts(),b=$('send');
+ const fields={'Клас':p.cl,'ПІ':p.nm,'Посилання на ролик':p.lnk,'Використано':p.used,'Обсяги файлів':p.sizes,'Тест':p.test,'Відповідь 1':p.a1,'Відповідь 2':p.a2};
+ b.disabled=true;b.textContent='Надсилаю…';$('msg').textContent='';
+ try{
+  await fetch(REPORT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lesson:LESSON,code:myCode(),fields})});
+  const t=new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+  $('msg').style.color='var(--ok)';$('msg').innerHTML='Звіт надіслано о '+t+'. Ваш код: <b>'+myCode()+'</b> — запишіть його. Відгук з’явиться на сторінці <a href="../../check/">«Мої результати»</a>.';b.textContent='Надіслати ще раз';
+ }catch(e){$('msg').style.color='';$('msg').textContent='Не вдалося надіслати. Перевірте інтернет або скопіюйте звіт і надішліть у Viber.';b.textContent='Надіслати звіт учителю'}
+ b.disabled=false;
+});
+function report(){const p=parts();return ['Інформатика, 8 клас. § 22–23. Монтаж відеоролика','Учень: '+p.nm+', '+p.cl,'','Ролик: '+p.lnk,'Використано: '+p.used,'Обсяги: '+p.sizes,'Тест: '+p.test,'','1. '+p.a1,'2. '+p.a2].join('\n')}
+$('copy').addEventListener('click',async()=>{
+ const t=report();$('out').textContent=t;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопійовано ✓'}
+ catch(e){$('copy').textContent='Виділіть текст нижче і скопіюйте';const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ setTimeout(()=>$('copy').textContent='Скопіювати звіт',2500);
+});
+}
+</script>
+</body>
+</html>
