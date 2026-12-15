@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мої результати</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#16171d,#eceef3);--mute:light-dark(#5b5e6b,#a5a9b6);--rec:#e5322d;--line:light-dark(#e4e4ea,#2b2d36);--card:light-dark(#ffffff,#1a1c23);--pale:light-dark(#fff1ee,#2a1716);--ok:light-dark(#0b7a3e,#4fd18b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif}
+header{background:#16171d;color:#fff;padding:32px max(5vw,16px)}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 8px}
+header p{margin:0;color:#c9cbd4}header a{color:#ff8f8a}
+main{max-width:760px;margin:0 auto;padding:20px max(5vw,16px) 40px}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--pale);border-radius:16px;padding:16px}
+label{display:block;font-size:15px;color:var(--mute);margin-bottom:4px}
+input{font:inherit;font-size:20px;letter-spacing:.12em;text-transform:uppercase;width:12ch;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--rec);color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+#st{margin:14px 0;color:var(--mute)}
+.c{border:2px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:var(--card)}
+.c h2{font-size:19px;margin:0 0 4px;line-height:1.25}.c .m{font-size:14px;color:var(--mute)}
+.g{display:inline-block;margin-top:10px;font-size:28px;font-weight:800;color:var(--rec)}.g small{font-size:15px;color:var(--mute);font-weight:400}
+.c p{margin:10px 0 0}.c b{font-weight:500}
+.w{color:var(--mute);font-style:italic;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>Мої результати</h1><p>Введіть свій код зі звіту, щоб побачити відгуки вчителя. <a href="../">Усі уроки</a></p></header>
+<main>
+ <form id="f">
+  <div><label for="code">Ваш код</label><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+  <button type="submit">Показати</button>
+ </form>
+ <p id="st" aria-live="polite"></p>
+ <div id="list"></div>
+</main>
+<script src="../assets/config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const URL_=window.REPORT_URL||'';
+try{$('code').value=localStorage.getItem('student-code')||''}catch(e){}
+async function load(){
+ const code=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+ $('list').innerHTML='';
+ if(code.length!==6){$('st').textContent='Код має 6 символів (літери та цифри).';return}
+ if(!URL_){$('st').textContent='Сторінка ще не налаштована.';return}
+ $('st').textContent='Завантаження…';
+ try{
+  const r=await fetch(URL_+'?code='+encodeURIComponent(code));const d=await r.json();
+  if(!d.ok)throw 0;
+  try{localStorage.setItem('student-code',code)}catch(e){}
+  if(!d.items.length){$('st').textContent='За цим кодом робіт не знайдено. Перевірте код.';return}
+  $('st').textContent='Знайдено робіт: '+d.items.length;
+  $('list').innerHTML=d.items.map(x=>'<div class="c"><h2>'+esc(x.title)+'</h2><div class="m">Надіслано '+esc(x.time)+'</div>'+
+   (x.status!=='перевірено'?'<p class="w">Робота ще перевіряється.</p>':
+    (x.grade!==''&&x.grade!=null?'<div class="g">'+esc(x.grade)+' <small>з 12</small></div>':'')+
+    (x.comment?'<p><b>Відгук:</b> '+esc(x.comment)+'</p>':'')+
+    (x.teacher?'<p><b>Учитель:</b> '+esc(x.teacher)+'</p>':'')+
+    (!x.comment&&!x.teacher&&(x.grade===''||x.grade==null)?'<p class="w">Роботу зараховано.</p>':''))+'</div>').join('');
+ }catch(e){$('st').textContent='Не вдалося завантажити. Перевірте інтернет і спробуйте ще раз.'}
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();load()});
+if($('code').value)load();
+}
+</script>
+</body>
+</html>

@@ -1,22 +1,25 @@
 /**
- * Збирач звітів з уроків (один на всі уроки).
+ * Збирач і перевірка звітів з уроків (один на всі уроки). Версія 2.
  *
- * Встановлення (один раз):
- * 1. Створіть Google-таблицю, наприклад «Звіти уроків інформатики».
- * 2. У ній: Розширення → Apps Script. Вставте цей код замість вмісту Code.gs і збережіть.
- * 3. Розгорнути → Нове розгортання → тип «Веб-застосунок».
- *    Виконувати як: «Я». Доступ: «Усі» (Anyone). Розгорнути, надати дозволи.
- * 4. Скопіюйте URL веб-застосунку (…/exec) у assets/config.js.
+ * Аркуші таблиці:
+ *   «Уроки»     — Урок | Назва | Вид (формувальне / практична)
+ *   «Критерії»  — Урок | Поле | Тип | Еталон | Макс
+ *                 Типи: частка  — «5 з 6» → Макс × 5/6
+ *                       число   — перше число у відповіді: «6», «10..20» або «15±2»
+ *                       точно   — збіг без регістру; варіанти через |
+ *                       містить — ключові слова через ; (варіанти слова через |), бали пропорційно
+ *                       ШІ      — перевіряє Claude за розкладом
+ *   <id уроку>  — звіти; системні колонки додаються автоматично.
  *
- * Після змін у коді: Розгорнути → Керувати розгортаннями → олівець → Версія «Нова» → Розгорнути
- * (так URL лишається тим самим).
+ * Статуси: Нова → Перевірено | ⚑ Перевірити вручну → Затверджено (ставить учитель).
+ * Учень бачить бал і коментарі лише зі статусом «Перевірено» або «Затверджено».
  *
- * Сторінка надсилає POST з тілом JSON: {"lesson":"8-21-video","fields":{"Клас":"8-А","ПІ":"…",…}}
- * Кожен урок — окремий аркуш, колонки: «Час відповіді» (ставить сервер), далі поля зі сторінки — завжди «Клас» і «ПІ», потім решта.
+ * Після змін коду: Deploy → Manage deployments → Edit → Version: New version → Deploy.
  */
 
-const MAX_FIELDS = 40;
-const MAX_LEN = 5000;
+const SYS = ['Код', 'Авто бали', 'ШІ бали', 'Бал (12)', 'Коментар учневі', 'Коментар учителя', 'Статус', 'Перевірено'];
+const SERVICE = ['Уроки', 'Критерії'];
+const MAX_FIELDS = 40, MAX_LEN = 5000;
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -24,24 +27,30 @@ function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     const lesson = String(data.lesson || '').replace(/[^\w\-]/g, '').slice(0, 60);
-    if (!lesson) throw new Error('no lesson id');
-    const fields = data.fields || {};
+    if (!lesson || SERVICE.includes(lesson) || /^Звіт/.test(lesson)) throw new Error('bad lesson id');
+    const code = String(data.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+    const fields = {};
+    Object.keys(data.fields || {}).slice(0, MAX_FIELDS).forEach(k => fields[String(k).slice(0, 80)] = clean_(data.fields[k]));
 
     const ss = SpreadsheetApp.getActive();
     const sh = ss.getSheetByName(lesson) || ss.insertSheet(lesson);
+    const headers = ensureHeaders_(sh, ['Час відповіді'].concat(Object.keys(fields), SYS));
 
-    let headers = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [];
-    if (!headers.length) headers = ['Час відповіді'];
-    Object.keys(fields).slice(0, MAX_FIELDS).forEach(k => {
-      const h = String(k).slice(0, 80);
-      if (!headers.includes(h)) headers.push(h);
-    });
-    sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
-    sh.setFrozenRows(1);
-
-    const row = headers.map(h => h === 'Час відповіді' ? new Date() : clean_(fields[h]));
-    sh.appendRow(row);
-    sh.getRange(sh.getLastRow(), 1).setNumberFormat('dd.MM.yyyy HH:mm:ss');
+    const row = Object.assign({}, fields, { 'Час відповіді': new Date(), 'Код': code });
+    const auto = autoGrade_(lesson, fields);
+    const kind = lessonInfo_(lesson).kind;
+    if (auto.max) row['Авто бали'] = round1_(auto.score) + ' / ' + auto.max;
+    if (auto.ai) {
+      row['Статус'] = 'Нова';
+    } else {
+      if (kind === 'практична' && auto.max) row['Бал (12)'] = to12_(auto.score, auto.max);
+      row['Статус'] = 'Перевірено';
+      row['Перевірено'] = new Date();
+    }
+    sh.appendRow(headers.map(h => row[h] === undefined ? '' : row[h]));
+    const r = sh.getLastRow();
+    sh.getRange(r, headers.indexOf('Час відповіді') + 1).setNumberFormat('dd.MM.yyyy HH:mm:ss');
+    if (row['Перевірено']) sh.getRange(r, headers.indexOf('Перевірено') + 1).setNumberFormat('dd.MM.yyyy HH:mm:ss');
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -50,14 +59,100 @@ function doPost(e) {
   }
 }
 
-/** Перевірка, що розгортання працює: відкрийте URL …/exec у браузері. */
-function doGet() {
-  return json_({ ok: true, service: 'lesson-reports' });
+/** GET …/exec?code=ABC123 — результати учня за кодом; без параметрів — перевірка роботи. */
+function doGet(e) {
+  const code = String((e && e.parameter && e.parameter.code) || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!code) return json_({ ok: true, service: 'lesson-reports', version: 2 });
+  if (code.length < 6) return json_({ ok: false, error: 'short code' });
+  const ss = SpreadsheetApp.getActive();
+  const out = [];
+  ss.getSheets().forEach(sh => {
+    const name = sh.getName();
+    if (SERVICE.includes(name) || /^Звіт/.test(name) || sh.getLastRow() < 2) return;
+    const vals = sh.getDataRange().getValues();
+    const h = vals[0], ix = k => h.indexOf(k);
+    if (ix('Код') < 0) return;
+    const info = lessonInfo_(name);
+    vals.slice(1).forEach(v => {
+      if (String(v[ix('Код')]).toUpperCase() !== code) return;
+      const st = String(v[ix('Статус')] || '');
+      const done = st === 'Перевірено' || st === 'Затверджено';
+      out.push({
+        lesson: name, title: info.title || name, kind: info.kind,
+        time: fmt_(v[ix('Час відповіді')]),
+        status: done ? 'перевірено' : 'перевіряється',
+        grade: done && info.kind === 'практична' ? v[ix('Бал (12)')] : '',
+        comment: done ? v[ix('Коментар учневі')] : '',
+        teacher: done ? v[ix('Коментар учителя')] : ''
+      });
+    });
+  });
+  out.sort((a, b) => b.time.localeCompare(a.time));
+  return json_({ ok: true, items: out });
 }
+
+function ensureHeaders_(sh, want) {
+  let h = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String) : [];
+  h = h.filter(x => x !== '');
+  want.forEach(k => { if (!h.includes(k)) h.push(k); });
+  sh.getRange(1, 1, 1, h.length).setValues([h]).setFontWeight('bold');
+  sh.setFrozenRows(1);
+  return h;
+}
+
+function lessonInfo_(lesson) {
+  const sh = SpreadsheetApp.getActive().getSheetByName('Уроки');
+  if (!sh) return { kind: 'формувальне' };
+  const r = sh.getDataRange().getValues().slice(1).find(v => String(v[0]) === lesson);
+  return r ? { title: String(r[1]), kind: String(r[2]).trim().toLowerCase() || 'формувальне' } : { kind: 'формувальне' };
+}
+
+function autoGrade_(lesson, fields) {
+  const sh = SpreadsheetApp.getActive().getSheetByName('Критерії');
+  const res = { score: 0, max: 0, ai: 0 };
+  if (!sh) return res;
+  sh.getDataRange().getValues().slice(1).filter(v => String(v[0]) === lesson).forEach(v => {
+    const field = String(v[1]), type = String(v[2]).trim().toLowerCase(), ref = String(v[3]), max = Number(v[4]) || 0;
+    if (type === 'ші') { res.ai++; return; }
+    res.max += max;
+    res.score += max * rule_(type, String(fields[field] || ''), ref);
+  });
+  return res;
+}
+
+/** Повертає частку від 0 до 1. */
+function rule_(type, ans, ref) {
+  const norm = s => s.toLowerCase().replace(/[’'`]/g, "'").replace(/\s+/g, ' ').trim();
+  const a = norm(ans);
+  if (type === 'частка') {
+    const m = a.match(/(\d+)\s*з\s*(\d+)/);
+    return m && +m[2] ? Math.min(1, +m[1] / +m[2]) : 0;
+  }
+  if (type === 'число') {
+    const m = a.replace(',', '.').match(/-?\d+(\.\d+)?/);
+    if (!m) return 0;
+    const x = parseFloat(m[0]), r = ref.replace(/,/g, '.');
+    let t;
+    if ((t = r.match(/^\s*(-?[\d.]+)\s*\.\.\s*(-?[\d.]+)\s*$/))) return x >= +t[1] && x <= +t[2] ? 1 : 0;
+    if ((t = r.match(/^\s*(-?[\d.]+)\s*±\s*([\d.]+)\s*$/))) return Math.abs(x - t[1]) <= +t[2] ? 1 : 0;
+    return Math.abs(x - parseFloat(r)) < 1e-9 ? 1 : 0;
+  }
+  if (type === 'точно') return ref.split('|').some(o => norm(o) === a) ? 1 : 0;
+  if (type === 'містить') {
+    const keys = ref.split(';').map(s => s.trim()).filter(Boolean);
+    if (!keys.length) return 0;
+    return keys.filter(k => k.split('|').some(o => a.includes(norm(o)))).length / keys.length;
+  }
+  return 0;
+}
+
+function to12_(s, m) { return Math.max(1, Math.min(12, Math.round(s / m * 12))); }
+function round1_(x) { return Math.round(x * 10) / 10; }
+function fmt_(d) { return d instanceof Date ? Utilities.formatDate(d, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm') : String(d || ''); }
 
 function clean_(v) {
   let s = String(v == null ? '' : v).slice(0, MAX_LEN);
-  if (/^[=+\-@]/.test(s)) s = "'" + s; // захист від формул у клітинках
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
   return s;
 }
 

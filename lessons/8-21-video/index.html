@@ -334,6 +334,10 @@ $('f').addEventListener('input',upd);$('f').addEventListener('change',upd);$('f'
 // Адреса збирача звітів задається в assets/config.js (window.REPORT_URL). Без неї кнопка прихована.
 const LESSON='8-21-video';
 const REPORT_URL=window.REPORT_URL||'';
+// Особистий код учня: один на телефон, спільний для всіх уроків (той самий сайт).
+function myCode(){let c='';try{c=localStorage.getItem('student-code')||''}catch(e){}
+ if(!/^[A-Z0-9]{6}$/.test(c)){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(6));c=[...r].map(x=>A[x%32]).join('');try{localStorage.setItem('student-code',c)}catch(e){}}
+ return c}
 function parts(){
  const v=i=>$(i).value.trim()||'—';
  const n=Object.keys(first).length,ok=Object.values(first).filter(Boolean).length;
@@ -353,9 +357,9 @@ $('send').addEventListener('click',async()=>{
  const fields={'Клас':p.cl,'ПІ':p.nm,'До конвертування':p.before,'Після конвертування':p.after,'Розрахунки':p.calc,'Тест':p.test,'Відповідь 1':p.a1,'Відповідь 2':p.a2,'Відповідь 3':p.a3};
  b.disabled=true;b.textContent='Надсилаю…';$('msg').textContent='';
  try{
-  await fetch(REPORT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lesson:LESSON,fields})});
+  await fetch(REPORT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lesson:LESSON,code:myCode(),fields})});
   const t=new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
-  $('msg').style.color='var(--ok)';$('msg').textContent='Звіт надіслано о '+t+'. Дякую!';b.textContent='Надіслати ще раз';
+  $('msg').style.color='var(--ok)';$('msg').innerHTML='Звіт надіслано о '+t+'. Ваш код: <b>'+myCode()+'</b> — запишіть його. Відгук учителя з’явиться на сторінці <a href="../../check/">«Мої результати»</a>.';b.textContent='Надіслати ще раз';
  }catch(e){$('msg').style.color='';$('msg').textContent='Не вдалося надіслати. Перевірте інтернет або скопіюйте звіт і надішліть у Viber.';b.textContent='Надіслати звіт учителю'}
  b.disabled=false;
 });
