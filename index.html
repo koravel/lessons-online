@@ -17,20 +17,24 @@ h2{font-size:22px;margin:24px 0 10px}
 a.l{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
 a.l b{display:block;font-size:18px}a.l span{color:var(--mute);font-size:15px}
 a.l:hover,a.l:focus-visible{border-color:var(--rec)}
+.lock{display:block;border:2px dashed var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;opacity:.6}
+.lock b{display:block;font-size:18px}.lock span{color:var(--mute);font-size:15px}
 </style>
 </head>
 <body>
 <header><h1>Уроки інформатики</h1><p>Відкрийте свій урок і виконуйте кроки по черзі. Відгуки на роботи — у розділі <a href="check/" style="color:#ff8f8a">«Мої результати»</a>.</p></header>
 <main id="m"></main>
+<script src="assets/lessons.js"></script>
 <script>
 {
-const LESSONS=[
- {cls:8,id:'8-21-video',title:'Захоплення відео і засоби перетворення відеоформатів',par:'§ 21'},
- {cls:8,id:'8-22-montazh',title:'Побудова аудіо- та відеоряду. Розміщення відеокліпу в інтернеті',par:'§ 22–23'}
-];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const by={};LESSONS.forEach(l=>(by[l.cls]=by[l.cls]||[]).unshift(l));
-document.getElementById('m').innerHTML=Object.keys(by).sort((a,b)=>a-b).map(c=>'<h2>'+c+' клас</h2>'+by[c].map(l=>'<a class="l" href="lessons/'+esc(l.id)+'/"><b>'+esc(l.title)+'</b><span>'+esc(l.par)+'</span></a>').join('')).join('');
+const now=Date.now(),by={};
+const dueTxt=l=>{const d=lessonDue(l);if(!d)return '';return d.getTime()<now?' · термін здачі минув':' · здати до '+esc(lessonOpenText(d.toISOString()))};
+(window.LESSONS||[]).forEach(l=>(by[l.cls]=by[l.cls]||[]).push(l));
+document.getElementById('m').innerHTML=Object.keys(by).sort((a,b)=>a-b).map(c=>'<h2>'+c+' клас</h2>'+by[c].map(l=>
+ l.open&&new Date(l.open).getTime()>now
+  ?'<div class="lock"><b>🔒 '+esc(l.title)+'</b><span>'+esc(l.par)+' · відкриється '+esc(lessonOpenText(l.open))+'</span></div>'
+  :'<a class="l" href="lessons/'+esc(l.id)+'/"><b>'+esc(l.title)+'</b><span>'+esc(l.par)+dueTxt(l)+'</span></a>').join('')).join('');
 }
 </script>
 </body>

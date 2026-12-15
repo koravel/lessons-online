@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практична робота 9. Відеофільм</title>
+<meta name="claude:search" content="Практична робота 9 з інформатики для 8 класу для самостійного виконання на смартфоні: створення відеофільму у VN Video Editor з кадрами-зупинками, титрами, переходами і синхронізацією звуку, експорт і посилання з Google Диска у звіті. Оцінка за 12-бальною шкалою.">
+<script src="../../assets/lessons.js"></script>
+<script src="../../assets/gate.js" data-lesson="8-pr9-videofilm"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#16171d,#eceef3);--mute:light-dark(#5b5e6b,#a5a9b6);--rec:#e5322d;--deep:light-dark(#16171d,#0b0c10);--pale:light-dark(#fff1ee,#2a1716);--line:light-dark(#e4e4ea,#2b2d36);--card:light-dark(#ffffff,#1a1c23);--ok:light-dark(#0b7a3e,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h2{font-size:clamp(28px,5vw,42px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.in{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:16px}.mute{color:var(--mute)}.tag{display:inline-block;background:var(--rec);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:15px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}button{min-height:44px;border-radius:10px;cursor:pointer}:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#hero{background:var(--deep);color:#f2f2f5}
+#hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#hero h1{font-size:clamp(32px,6vw,52px);font-weight:800;color:#fff}
+#hero .meta{color:#c9cbd4}#hero ul{padding-left:1.1em;margin:.4em 0 0;color:#e2e3ea}
+#hero svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.ph{animation:mv 4s linear infinite}@keyframes mv{from{transform:translateX(0)}to{transform:translateX(150px)}}
+@media(max-width:700px){#hero .in{grid-template-columns:1fr}#hero svg{max-width:230px}}
+#nav{background:var(--rec);padding:10px max(5vw,16px)}
+#nav div{display:flex;gap:8px;max-width:1080px;margin:0 auto}
+#nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.16);font-size:15px}
+.alt{background:var(--pale)}
+.dark{background:var(--deep);color:#f2f2f5}.dark .mute{color:#b9bcc8}.dark .warn{background:#1b1d26;color:#f2f2f5}.dark a{color:#ff8f8a}
+.def{background:var(--pale);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:18px;max-width:none}
+.dark .def{background:#2a1716;color:#fff}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.terms div{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.terms b{display:block;font-size:18px;margin-bottom:4px}
+.warn{border-left:5px solid var(--rec);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0;max-width:760px}
+.task{background:var(--card);border-radius:16px;padding:18px;margin-top:14px;border:2px solid var(--line);max-width:760px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;max-width:760px}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 52px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--rec);color:#fff;font-weight:700;display:grid;place-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.grid2>div{border-radius:14px;padding:16px;background:var(--card);border:2px solid var(--line)}
+.dark .grid2>div{background:#23252f;border:0;border-top:5px solid var(--rec)}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.pts div{background:var(--deep);color:#fff;border-radius:14px;padding:14px}
+.pts b{display:block;font-size:32px;color:#ff8f8a;line-height:1}
+@media(max-width:700px){.grid2,.pts{grid-template-columns:1fr}}
+.quiz{margin-top:22px}.q{border-top:1px solid var(--line);padding:14px 0}.q p{font-weight:500;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.q button.r{border-color:var(--ok);color:var(--ok);font-weight:500}.q button.w{border-color:var(--rec);color:var(--rec)}
+.q .fb{font-size:15px;margin-top:6px}
+.dark .q{border-color:#33353f}.dark .q button{background:#1b1d26;color:#f2f2f5;border-color:#3a3d48}
+.dark .q button.r{border-color:#4fd18b;color:#4fd18b}.dark .q button.w{border-color:#ff6a64;color:#ff6a64}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+fieldset{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);margin:0}
+legend{font-weight:700;padding:0 6px}
+label{display:block;font-size:15px;color:var(--mute);margin-top:10px}
+input,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.wide{grid-column:1/-1}
+.chk label{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;min-height:40px;margin:4px 0}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--rec)}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+#send,#copy{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:12px 22px;font-weight:700;font-size:16px;text-decoration:none;margin:0 8px 8px 0}
+#send{background:var(--rec);color:#fff;border:0}#copy{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+#msg{color:var(--rec);font-weight:500;min-height:1.5em;margin:0}#msg a{color:inherit}
+#out{white-space:pre-wrap;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:15px;margin-top:12px}
+#out:empty{display:none}
+</style>
+</head>
+<body>
+<header id="hero" class="band"><div class="in">
+ <div>
+  <span class="tag">Інформатика · 8 клас · ПР 9</span>
+  <h1>Практична робота 9. Створення відеофільму</h1>
+  <p class="meta">Самостійна робота на смартфоні, на оцінку. Приблизно 40 хвилин.</p>
+  <p class="meta" style="margin-bottom:.2em">Знадобиться:</p>
+  <ul><li>проєкт VN з уроку 16.12 (або 3–4 нові кліпи);</li><li>VN Video Editor і Google Диск;</li><li>навушники за бажанням.</li></ul>
+ </div>
+ <svg viewBox="0 0 300 420" role="img" aria-label="Смартфон з відеоредактором: екран перегляду і монтажний стіл з доріжками відео, тексту та музики">
+   <ellipse cx="150" cy="405" rx="110" ry="10" fill="#000" opacity=".35"/>
+   <rect x="45" y="10" width="210" height="390" rx="32" fill="#2a2c35"/>
+   <rect x="49" y="14" width="202" height="382" rx="29" fill="#3a3d48"/>
+   <rect x="58" y="24" width="184" height="362" rx="22" fill="#121318"/>
+   <rect x="66" y="48" width="168" height="120" rx="8" fill="#3b82f6"/>
+   <path d="M66 140 Q120 112 170 136 T234 128 V160 a8 8 0 0 1 -8 8 H74 a8 8 0 0 1 -8 -8z" fill="#1f9d55"/>
+   <circle cx="200" cy="78" r="14" fill="#fff6c9"/>
+   <text x="150" y="100" fill="#fff" font-family="Rubik,sans-serif" font-size="15" font-weight="800" text-anchor="middle">ПР 9</text>
+   <rect x="110" y="30" width="80" height="12" rx="6" fill="#16171d"/>
+   <text x="70" y="190" fill="#a5a9b6" font-family="Rubik,sans-serif" font-size="11">00:04 / 00:18</text>
+   <g>
+    <rect x="66" y="210" width="40" height="44" rx="5" fill="#e5322d"/><rect x="108" y="210" width="56" height="44" rx="5" fill="#f08a3a"/><rect x="166" y="210" width="34" height="44" rx="5" fill="#e5322d"/><rect x="202" y="210" width="32" height="44" rx="5" fill="#f08a3a"/>
+    <rect x="103" y="226" width="10" height="12" rx="2" fill="#fff"/><rect x="161" y="226" width="10" height="12" rx="2" fill="#fff"/>
+    <rect x="66" y="262" width="46" height="18" rx="4" fill="#c084fc"/><text x="72" y="275" fill="#16171d" font-family="Rubik,sans-serif" font-size="11" font-weight="700">T назва</text>
+    <rect x="66" y="288" width="168" height="26" rx="5" fill="#1f9d55" opacity=".9"/>
+    <path d="M70 301 q4 -8 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#eafff2" stroke-width="2"/>
+   </g>
+   <g class="ph"><rect x="78" y="202" width="3" height="120" fill="#fff"/></g>
+   <text x="66" y="346" fill="#a5a9b6" font-family="Rubik,sans-serif" font-size="11">відео · текст · музика</text>
+  </svg>
+</div></header>
+<nav id="nav" class="scroll" aria-label="Кроки"><div><a href="#s1">1. Підготовка</a><a href="#s2">2. Кадри-зупинки</a><a href="#s3">3. Титри і переходи</a><a href="#s4">4. Звук</a><a href="#s5">5. Здача</a><a href="#s6">6. Звіт</a></div></nav>
+<section id="s1" class="band"><div class="in">
+ <span class="tag">Крок 1 · підготовка</span>
+ <h2>Практична робота 9. Створення відеофільму</h2>
+ <p class="def"><b>Завдання:</b> створити відеофільм зі звуковим супроводом і переходами на основі проєкту, підготовленого на уроці (вправи 22–23).</p>
+ <div class="warn"><b>Безпека.</b> Робіть перерви для очей кожні 15–20 хвилин, тримайте телефон на відстані витягнутої руки, гучність у навушниках — помірна.</div>
+ <div class="grid2">
+  <div><h3>Проєкт є</h3>Відкрийте VN і знайдіть проєкт з уроку 16.12 у списку проєктів на головному екрані.</div>
+  <div><h3>Проєкту немає</h3>Зніміть 3–4 нові кліпи по 3–5 с і створіть новий проєкт: «+» → «Новий проєкт» → виберіть кліпи → «Далі». Потім додайте музику, як на уроці.</div>
+ </div>
+ <h3>Як оцінюється робота (12 балів)</h3>
+ <div class="pts"><div><b>5</b>чек-лист і тест — рахуються автоматично</div><div><b>3</b>висновок — читає й оцінює перевірка</div><div><b>4</b>сам фільм — дивиться вчитель</div></div>
+ <p class="mute">Оцінку побачите на сторінці «Мої результати» після того, як учитель перегляне фільм.</p>
+</div></section>
+<section id="s2" class="band alt"><div class="in">
+ <span class="tag">Крок 2 · кадри-зупинки</span>
+ <h2>Збережіть по кадру з кожного фрагмента</h2>
+ <p>Кадр-зупинка — це нерухоме зображення з відео. Його ставлять перед фрагментом як «обкладинку», на якій можна написати назву фрагмента.</p>
+ <ol class="steps">
+  <li>Поставте білу лінію-курсор на гарний момент першого кліпу.</li>
+  <li>Виділіть кліп і знайдіть інструмент <b>«Заморозити кадр»</b> (Freeze). VN створить зображення з цього кадру просто на монтажному столі.</li>
+  <li>Якщо такого інструмента немає: зупиніть перегляд на потрібному кадрі, зробіть знімок екрана, обріжте його до кадру й додайте в проєкт кнопкою «+» на монтажному столі як фото.</li>
+  <li>Перетягніть кадр так, щоб він стояв <b>перед</b> своїм кліпом. Тривалість кадру — 1–2 с (тягніть його край).</li>
+  <li>Повторіть для кожного кліпу.</li>
+ </ol>
+</div></section>
+<section id="s3" class="band"><div class="in">
+ <span class="tag">Крок 3 · титри і переходи</span>
+ <h2>Оформіть відеоряд</h2>
+ <ol class="steps">
+  <li><b>Переходи між усіма об’єктами.</b> Торкніться кожного квадратика між кліпами й кадрами та виберіть перехід.</li>
+  <li><b>Титри до фрагмента.</b> На одному з кадрів-зупинок додайте «Текст» (T) з назвою або коротким описом цього фрагмента, наприклад «Перерва».</li>
+  <li><b>Назва фільму на початку.</b> Поставте курсор на початок і додайте титри з назвою.</li>
+  <li><b>Автор і дата наприкінці.</b> Додайте в кінець титри: «Автор: ваше ім’я» і дату створення.</li>
+ </ol>
+</div></section>
+<section id="s4" class="band alt"><div class="in">
+ <span class="tag">Крок 4 · звук і синхронізація</span>
+ <h2>Зведіть звук і зображення</h2>
+ <ol class="steps">
+  <li><b>Вимкніть власний звук</b> деяких кліпів: виділіть кліп → «Гучність» → 0.</li>
+  <li><b>Синхронізуйте аудіо- та відеоряд</b>: музика має починатися з першим кадром і закінчуватися разом із титрами в кінці. Для цього обріжте музику, змініть тривалість кадрів-зупинок і титрів або вкоротіть кліпи.</li>
+  <li>Додайте плавне згасання музики наприкінці (fade out).</li>
+  <li><b>Перегляньте фільм</b> від початку до кінця. Він не має обриватися раптово чи недоречно — виправте недоліки.</li>
+ </ol>
+</div></section>
+<section id="s5" class="band dark"><div class="in">
+ <span class="tag">Крок 5 · здача роботи</span>
+ <h2>Експортуйте і дайте вчителю посилання</h2>
+ <ol class="steps">
+  <li>Натисніть кнопку експорту вгорі праворуч, виберіть <b>720p</b> і дочекайтеся кінця. Не згортайте VN під час експорту.</li>
+  <li>Відкрийте Google Диск → «+» → «Завантажити» → виберіть фільм.</li>
+  <li>⋮ біля файлу → «Поділитися» → «Загальний доступ»: <b>«Усі, хто має посилання» — «Читач»</b> → «Копіювати посилання».</li>
+  <li>Вставте посилання у звіт (крок 6). Проєкт у VN не видаляйте: він знадобиться на ПР 10.</li>
+ </ol>
+ <div class="warn">Фільм ніде не публікуйте. Посилання бачить лише вчитель.</div>
+ <div class="quiz" id="quiz1"></div>
+</div></section>
+<section id="s6" class="band alt"><div class="in">
+ <span class="tag">Крок 6 · звіт</span>
+ <h2>Заповніть звіт і надішліть учителю</h2>
+ 
+ 
+ <form class="form" id="f">
+  <fieldset class="wide"><legend>Учень</legend>
+   <div class="row"><div><label for="nm">Прізвище та ім’я</label><input id="nm" autocomplete="name"></div><div><label for="cl">Клас</label><input id="cl" placeholder="8-А"></div></div>
+  </fieldset>
+  <fieldset><legend>Ролик</legend>
+   <label for="lnk">Посилання на ролик (Google Диск)</label><input id="lnk" type="url" inputmode="url" placeholder="https://drive.google.com/…">
+   <p id="lnkw" class="mute" style="font-size:14px;margin:6px 0 0"></p>
+   <p class="mute" style="font-size:15px;margin:14px 0 0">Виконано пунктів: <b id="cnt">0</b></p>
+  </fieldset>
+  <fieldset class="chk"><legend>Що я зробив(-ла)</legend><div id="chk"></div></fieldset>
+  <fieldset class="wide"><legend>Відповіді</legend><label for="a1">Висновок. Опишіть, як ви створили відеофільм: як додали кадри-зупинки й титри, які переходи використали, як налаштували тривалість фрагментів і синхронізували аудіо- та відеоряд.</label><textarea id="a1" rows="4"></textarea></fieldset>
+ </form>
+ <p id="msg" aria-live="polite" style="margin-top:16px"></p>
+ <button id="send" type="button">Надіслати звіт учителю</button><button id="copy" type="button">Скопіювати звіт</button>
+ <p class="mute" id="sendhint" style="font-size:15px">Якщо кнопка не спрацює, скопіюйте звіт і надішліть учителю у Viber.</p>
+ <div id="out" aria-live="polite"></div>
+</div></section>
+<footer class="band mute" style="padding-block:24px;font-size:15px"><div class="in">За підручником: Інформатика, 8 клас, О. О. Бондаренко та ін., «Ранок», практична робота 9, с. 147. Оцінка й відгук — на сторінці <a href="../../check/">«Мої результати»</a>.</div></footer>
+
+<script src="../../assets/config.js"></script>
+<script>
+{
+const C={"lesson": "8-pr9-videofilm", "key": "v8-pr9", "title": "Інформатика, 8 клас. Практична робота 9. Створення відеофільму", "inputs": ["nm", "cl", "lnk", "a1"], "answers": [{"id": "a1", "field": "Висновок"}], "chk": ["кадри-зупинки перед кліпами", "переходи між усіма об’єктами", "титри до фрагмента", "назва фільму на початку", "автор і дата наприкінці", "вимкнено звук кліпів", "аудіо синхронізовано з відео", "фільм не обривається раптово"], "quizzes": [{"id": "quiz1", "items": [{"q": "Навіщо перед фрагментом ставлять кадр-зупинку з титрами?", "a": ["Щоб зменшити обсяг файлу", "Щоб глядач розумів, про що буде наступний фрагмент", "Щоб вимкнути звук кліпу"], "r": 1, "e": "Кадр із назвою — як заголовок розділу у фільмі."}, {"q": "Що означає «синхронізувати аудіо- та відеоряд»?", "a": ["Музика і зображення починаються та закінчуються узгоджено", "Музика грає голосніше за відео", "Звук записано тим самим телефоном"], "r": 0, "e": "Фільм не має обриватися посеред мелодії чи йти далі в тиші."}, {"q": "Як збільшити час показу зображення (кадру чи титрів)?", "a": ["Розділити його ножицями", "Додати перехід", "Перетягнути край зображення на монтажному столі"], "r": 2, "e": "Для зображень і титрів тривалість можна задати будь-яку."}, {"q": "Чому не можна видаляти з галереї кліпи, використані в проєкті?", "a": ["Проєкт містить лише посилання на файли, а не самі відео", "Бо зникне музика", "Бо телефон заблокує VN"], "r": 0, "e": "Без вихідних файлів проєкт не відкриється."}]}]};
+const REPORT_URL=window.REPORT_URL||'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const first={};try{Object.assign(first,JSON.parse(localStorage.getItem(C.key+'-q')||'{}'))}catch(e){}
+const NQ=C.quizzes.reduce((a,q)=>a+q.items.length,0);
+function quiz(id,data){
+ const box=$(id);
+ box.innerHTML='<h3>Перевірте себе</h3>'+data.map((x,i)=>'<div class="q" data-i="'+i+'"><p>'+esc(x.q)+'</p>'+x.a.map((o,j)=>'<button type="button" data-j="'+j+'">'+esc(o)+'</button>').join('')+'<div class="fb"></div></div>').join('');
+ box.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const q=b.closest('.q'),x=data[+q.dataset.i],j=+b.dataset.j;
+  const k=id+'-'+q.dataset.i;if(!(k in first)){first[k]=j===x.r;try{localStorage.setItem(C.key+'-q',JSON.stringify(first))}catch(e){}}
+  q.querySelectorAll('button').forEach(k=>k.classList.remove('r','w'));
+  b.classList.add(j===x.r?'r':'w');
+  q.querySelector('.fb').textContent=j===x.r?'Правильно. '+x.e:'Ще раз подумайте.';
+ });
+}
+C.quizzes.forEach(q=>quiz(q.id,q.items));
+$('chk').innerHTML=C.chk.map((c,i)=>'<label><input type="checkbox" id="c'+i+'"> '+esc(c)+'</label>').join('');
+const ids=C.inputs;
+try{const s=JSON.parse(localStorage.getItem(C.key)||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});(s.chk||[]).forEach(i=>{const c=$('c'+i);if(c)c.checked=true})}catch(e){}
+const used=()=>C.chk.map((c,i)=>$('c'+i).checked?i:-1).filter(i=>i>=0);
+function upd(){
+ try{const s={chk:used()};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem(C.key,JSON.stringify(s))}catch(e){}
+ $('cnt').textContent=used().length+' з '+C.chk.length;
+ const l=$('lnk').value.trim();
+ $('lnkw').textContent=l&&!/^https:\/\/(drive|docs)\.google\.com\//.test(l)?'Схоже, це не посилання на Google Диск. Перевірте його.':'';
+}
+$('f').addEventListener('input',upd);$('f').addEventListener('change',upd);$('f').addEventListener('submit',e=>e.preventDefault());upd();
+function myCode(){let c='';try{c=localStorage.getItem('student-code')||''}catch(e){}
+ if(!/^[A-Z0-9]{6}$/.test(c)){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(6));c=[...r].map(x=>A[x%32]).join('');try{localStorage.setItem('student-code',c)}catch(e){}}
+ return c}
+function parts(){
+ const v=i=>$(i).value.trim()||'—';
+ const n=Object.keys(first).length,ok=Object.values(first).filter(Boolean).length;
+ const f={'Клас':v('cl'),'ПІ':v('nm'),'Посилання на ролик':v('lnk'),'Виконано':used().map(i=>C.chk[i]).join('; ')||'—',
+  'Тест':ok+' з '+NQ+' з першої спроби'+(n<NQ?' (відповідей: '+n+')':'')};
+ C.answers.forEach(a=>f[a.field]=v(a.id));
+ return f;
+}
+if(!REPORT_URL){$('send').hidden=true;$('sendhint').hidden=true}
+$('send').addEventListener('click',async()=>{
+ if(!$('nm').value.trim()||!$('cl').value.trim()){$('msg').style.color='';$('msg').textContent='Вкажіть прізвище, ім’я та клас угорі звіту.';$('nm').focus();return}
+ const fields=parts(),b=$('send');
+ b.disabled=true;b.textContent='Надсилаю…';$('msg').textContent='';
+ try{
+  await fetch(REPORT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lesson:C.lesson,code:myCode(),fields})});
+  const t=new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+  $('msg').style.color='var(--ok)';$('msg').innerHTML='Звіт надіслано о '+t+'. Ваш код: <b>'+myCode()+'</b> — запишіть його. Оцінка й відгук з’являться на сторінці <a href="../../check/">«Мої результати»</a> після перевірки.';b.textContent='Надіслати ще раз';
+ }catch(e){$('msg').style.color='';$('msg').textContent='Не вдалося надіслати. Перевірте інтернет або скопіюйте звіт і надішліть у Viber.';b.textContent='Надіслати звіт учителю'}
+ b.disabled=false;
+});
+function report(){const f=parts();return [C.title,'Учень: '+f['ПІ']+', '+f['Клас'],''].concat(Object.keys(f).filter(k=>k!=='ПІ'&&k!=='Клас').map(k=>k+': '+f[k])).join('\n')}
+$('copy').addEventListener('click',async()=>{
+ const t=report();$('out').textContent=t;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопійовано ✓'}
+ catch(e){$('copy').textContent='Виділіть текст нижче і скопіюйте';const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ setTimeout(()=>$('copy').textContent='Скопіювати звіт',2500);
+});
+}
+</script>
+
+</body>
+</html>

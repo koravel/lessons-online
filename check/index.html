@@ -56,7 +56,8 @@ async function load(){
   if(!d.items.length){$('st').textContent='За цим кодом робіт не знайдено. Перевірте код.';return}
   $('st').textContent='Знайдено робіт: '+d.items.length;
   $('list').innerHTML=d.items.map(x=>'<div class="c"><h2>'+esc(x.title)+'</h2><div class="m">Надіслано '+esc(x.time)+'</div>'+
-   (x.status!=='перевірено'?'<p class="w">Робота ще перевіряється.</p>':
+   (x.status==='запізнення'?'<p class="w">Здано після терміну. Робота буде перевірятися тільки з індивідуального затвердження викладача.</p>':
+    x.status!=='перевірено'?'<p class="w">Робота ще перевіряється.</p>':
     (x.grade!==''&&x.grade!=null?'<div class="g">'+esc(x.grade)+' <small>з 12</small></div>':'')+
     (x.comment?'<p><b>Відгук:</b> '+esc(x.comment)+'</p>':'')+
     (x.teacher?'<p><b>Учитель:</b> '+esc(x.teacher)+'</p>':'')+

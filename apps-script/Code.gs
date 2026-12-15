@@ -1,24 +1,30 @@
 /**
- * Збирач і перевірка звітів з уроків (один на всі уроки). Версія 2.
+ * Збирач і перевірка звітів з уроків (один на всі уроки). Версія 3.
  *
  * Аркуші таблиці:
- *   «Уроки»     — Урок | Назва | Вид (формувальне / практична)
+ *   «Уроки»     — Урок | Назва | Вид (формувальне / практична) | Відкрито | Здати до
+ *                 «Здати до» порожнє → 19:30 напередодні дня наступного уроку (урок 16.12 → до 22.12 19:30). Формат дат: 2026-12-23 09:25 (час Києва).
+ *                 Звіт після терміну приймається зі статусом «Запізнення»: Claude його не перевіряє,
+ *                 доки вчитель не змінить статус на «Нова» (або не оцінить сам).
  *   «Критерії»  — Урок | Поле | Тип | Еталон | Макс
  *                 Типи: частка  — «5 з 6» → Макс × 5/6
  *                       число   — перше число у відповіді: «6», «10..20» або «15±2»
  *                       точно   — збіг без регістру; варіанти через |
  *                       містить — ключові слова через ; (варіанти слова через |), бали пропорційно
  *                       ШІ      — перевіряє Claude за розкладом
+ *                       вчитель — бали ставить учитель у колонку «Бал учителя» (0…Макс)
  *   <id уроку>  — звіти; системні колонки додаються автоматично.
  *
  * «Примітка для вчителя» (причини ⚑ від Claude) учневі не показується ніколи; «Коментар учителя» учень бачить.
- * Статуси: Нова → Перевірено | ⚑ Перевірити вручну → Затверджено (ставить учитель).
+ * Статуси: Нова → Перевірено | ⚑ Перевірити вручну | Чекає вчителя → Затверджено.
+ * Якщо в уроку є критерій «вчитель»: коли вчитель вписує «Бал учителя», onEdit рахує «Бал (12)»
+ * і ставить «Затверджено» (якщо ШІ-частину вже перевірено).
  * Учень бачить бал і коментарі лише зі статусом «Перевірено» або «Затверджено».
  *
  * Після змін коду: Deploy → Manage deployments → Edit → Version: New version → Deploy.
  */
 
-const SYS = ['Код', 'Авто бали', 'ШІ бали', 'Бал (12)', 'Коментар учневі', 'Коментар учителя', 'Статус', 'Перевірено', 'Примітка для вчителя'];
+const SYS = ['Код', 'Авто бали', 'ШІ бали', 'Бал учителя', 'Бал (12)', 'Коментар учневі', 'Коментар учителя', 'Статус', 'Перевірено', 'Примітка для вчителя'];
 const SERVICE = ['Уроки', 'Критерії'];
 const MAX_FIELDS = 40, MAX_LEN = 5000;
 
@@ -41,8 +47,13 @@ function doPost(e) {
     const auto = autoGrade_(lesson, fields);
     const kind = lessonInfo_(lesson).kind;
     if (auto.max) row['Авто бали'] = round1_(auto.score) + ' / ' + auto.max;
-    if (auto.ai) {
+    const due = dueOf_(lessonInfo_(lesson));
+    if (due && Date.now() > due.getTime()) {
+      row['Статус'] = 'Запізнення';
+    } else if (auto.ai) {
       row['Статус'] = 'Нова';
+    } else if (auto.teacher) {
+      row['Статус'] = 'Чекає вчителя';
     } else {
       if (kind === 'практична' && auto.max) row['Бал (12)'] = to12_(auto.score, auto.max);
       row['Статус'] = 'Перевірено';
@@ -82,7 +93,7 @@ function doGet(e) {
       out.push({
         lesson: name, title: info.title || name, kind: info.kind,
         time: fmt_(v[ix('Час відповіді')]),
-        status: done ? 'перевірено' : 'перевіряється',
+        status: done ? 'перевірено' : st === 'Запізнення' ? 'запізнення' : 'перевіряється',
         grade: done && info.kind === 'практична' ? v[ix('Бал (12)')] : '',
         comment: done ? v[ix('Коментар учневі')] : '',
         teacher: done ? v[ix('Коментар учителя')] : ''
@@ -105,7 +116,7 @@ function ensureHeaders_(sh, want) {
 /** Випадний список у колонці «Статус», щоб учитель не помилився в написанні. */
 function statusList_(sh, col, row) {
   const rule = SpreadsheetApp.newDataValidation()
-    .requireValueInList(['Нова', 'Перевірено', '⚑ Перевірити вручну', 'Затверджено'], true)
+    .requireValueInList(['Нова', 'Перевірено', '⚑ Перевірити вручну', 'Чекає вчителя', 'Запізнення', 'Затверджено'], true)
     .setAllowInvalid(false).build();
   sh.getRange(row, col).setDataValidation(rule);
 }
@@ -114,16 +125,35 @@ function lessonInfo_(lesson) {
   const sh = SpreadsheetApp.getActive().getSheetByName('Уроки');
   if (!sh) return { kind: 'формувальне' };
   const r = sh.getDataRange().getValues().slice(1).find(v => String(v[0]) === lesson);
-  return r ? { title: String(r[1]), kind: String(r[2]).trim().toLowerCase() || 'формувальне' } : { kind: 'формувальне' };
+  return r ? { title: String(r[1]), kind: String(r[2]).trim().toLowerCase() || 'формувальне', open: r[3], due: r[4] } : { kind: 'формувальне' };
+}
+
+/** Межа здачі: «Здати до» або 19:30 через 6 днів після «Відкрито». Повертає Date або null. */
+function dueOf_(info) {
+  const d = toDate_(info.due);
+  if (d) return d;
+  const o = toDate_(info.open);
+  if (!o) return null;
+  // 19:30 (Київ) напередодні дня наступного уроку (відкриття + 6 днів) — до вечірньої перевірки о 19:40.
+  const w = new Date(o.getTime() + 6 * 24 * 3600 * 1000), tz = 'Europe/Kiev';
+  return new Date(Utilities.formatDate(w, tz, 'yyyy-MM-dd') + 'T19:30:00' + Utilities.formatDate(w, tz, 'XXX'));
+}
+
+function toDate_(v) {
+  if (v instanceof Date && !isNaN(v)) return v;
+  const m = String(v || '').match(/(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);
+  if (!m) return null;
+  return new Date(m[1] + '-' + m[2] + '-' + m[3] + 'T' + ('0' + (m[4] || '23')).slice(-2) + ':' + (m[5] || '59') + ':00+02:00');
 }
 
 function autoGrade_(lesson, fields) {
   const sh = SpreadsheetApp.getActive().getSheetByName('Критерії');
-  const res = { score: 0, max: 0, ai: 0 };
+  const res = { score: 0, max: 0, ai: 0, aiMax: 0, teacher: 0 };
   if (!sh) return res;
   sh.getDataRange().getValues().slice(1).filter(v => String(v[0]) === lesson).forEach(v => {
     const field = String(v[1]), type = String(v[2]).trim().toLowerCase(), ref = String(v[3]), max = Number(v[4]) || 0;
-    if (type === 'ші') { res.ai++; return; }
+    if (type === 'ші') { res.ai++; res.aiMax += max; return; }
+    if (type === 'вчитель') { res.teacher += max; return; }
     res.max += max;
     res.score += max * rule_(type, String(fields[field] || ''), ref);
   });
@@ -154,6 +184,36 @@ function rule_(type, ans, ref) {
     return keys.filter(k => k.split('|').some(o => a.includes(norm(o)))).length / keys.length;
   }
   return 0;
+}
+
+/**
+ * Простий тригер: учитель вписав «Бал учителя» → рахуємо «Бал (12)» і, якщо ШІ-частина вже є, ставимо «Затверджено».
+ * Зміна статусу на «Затверджено» вручну теж перераховує бал. Записи через API (Claude) цей тригер не запускають.
+ */
+function onEdit(e) {
+  try {
+    const sh = e.range.getSheet(), name = sh.getName();
+    if (SERVICE.includes(name) || /^Звіт/.test(name) || e.range.getRow() < 2) return;
+    const h = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+    const col = h[e.range.getColumn() - 1];
+    if (col !== 'Бал учителя' && col !== 'Статус') return;
+    const row = e.range.getRow(), v = sh.getRange(row, 1, 1, h.length).getValues()[0], ix = k => h.indexOf(k);
+    if (lessonInfo_(name).kind !== 'практична') return;
+    const crit = autoGrade_(name, {});
+    const part = s => { const m = String(s || '').replace(',', '.').match(/([\d.]+)\s*\/\s*([\d.]+)/); return m ? +m[1] : 0; };
+    const aiDone = !crit.ai || String(v[ix('ШІ бали')] || '') !== '';
+    const tRaw = String(v[ix('Бал учителя')] ?? '').replace(',', '.');
+    if (crit.teacher && tRaw === '') return;
+    const t = Math.max(0, Math.min(crit.teacher, parseFloat(tRaw) || 0));
+    const max = crit.max + crit.aiMax + crit.teacher;
+    if (!max) return;
+    const grade = to12_(part(v[ix('Авто бали')]) + part(v[ix('ШІ бали')]) + t, max);
+    sh.getRange(row, ix('Бал (12)') + 1).setValue(grade);
+    if (col === 'Бал учителя' && aiDone) {
+      sh.getRange(row, ix('Статус') + 1).setValue('Затверджено');
+      sh.getRange(row, ix('Перевірено') + 1).setValue(new Date()).setNumberFormat('dd.MM.yyyy HH:mm:ss');
+    }
+  } catch (err) { /* не заважаємо редагуванню */ }
 }
 
 function to12_(s, m) { return Math.max(1, Math.min(12, Math.round(s / m * 12))); }

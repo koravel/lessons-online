@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практична робота 10. Розміщення відео</title>
+<meta name="claude:search" content="Практична робота 10 з інформатики для 8 класу на уроці зі смартфонами: експорт відеофільму у MP4, розміщення на Google Диску, налаштування доступу за посиланням, перевірка посилання і порівняння способів поширення відео без публікації. Оцінка за 12-бальною шкалою.">
+<script src="../../assets/lessons.js"></script>
+<script src="../../assets/gate.js" data-lesson="8-pr10-rozmishchennia"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#16171d,#eceef3);--mute:light-dark(#5b5e6b,#a5a9b6);--rec:#e5322d;--deep:light-dark(#16171d,#0b0c10);--pale:light-dark(#fff1ee,#2a1716);--line:light-dark(#e4e4ea,#2b2d36);--card:light-dark(#ffffff,#1a1c23);--ok:light-dark(#0b7a3e,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h2{font-size:clamp(28px,5vw,42px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.in{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:16px}.mute{color:var(--mute)}.tag{display:inline-block;background:var(--rec);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:15px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}button{min-height:44px;border-radius:10px;cursor:pointer}:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#hero{background:var(--deep);color:#f2f2f5}
+#hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#hero h1{font-size:clamp(32px,6vw,52px);font-weight:800;color:#fff}
+#hero .meta{color:#c9cbd4}#hero ul{padding-left:1.1em;margin:.4em 0 0;color:#e2e3ea}
+#hero svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.ph{animation:mv 4s linear infinite}@keyframes mv{from{transform:translateX(0)}to{transform:translateX(150px)}}
+@media(max-width:700px){#hero .in{grid-template-columns:1fr}#hero svg{max-width:230px}}
+#nav{background:var(--rec);padding:10px max(5vw,16px)}
+#nav div{display:flex;gap:8px;max-width:1080px;margin:0 auto}
+#nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.16);font-size:15px}
+.alt{background:var(--pale)}
+.dark{background:var(--deep);color:#f2f2f5}.dark .mute{color:#b9bcc8}.dark .warn{background:#1b1d26;color:#f2f2f5}.dark a{color:#ff8f8a}
+.def{background:var(--pale);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:18px;max-width:none}
+.dark .def{background:#2a1716;color:#fff}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.terms div{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.terms b{display:block;font-size:18px;margin-bottom:4px}
+.warn{border-left:5px solid var(--rec);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0;max-width:760px}
+.task{background:var(--card);border-radius:16px;padding:18px;margin-top:14px;border:2px solid var(--line);max-width:760px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;max-width:760px}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 52px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--rec);color:#fff;font-weight:700;display:grid;place-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.grid2>div{border-radius:14px;padding:16px;background:var(--card);border:2px solid var(--line)}
+.dark .grid2>div{background:#23252f;border:0;border-top:5px solid var(--rec)}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.pts div{background:var(--deep);color:#fff;border-radius:14px;padding:14px}
+.pts b{display:block;font-size:32px;color:#ff8f8a;line-height:1}
+@media(max-width:700px){.grid2,.pts{grid-template-columns:1fr}}
+.quiz{margin-top:22px}.q{border-top:1px solid var(--line);padding:14px 0}.q p{font-weight:500;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.q button.r{border-color:var(--ok);color:var(--ok);font-weight:500}.q button.w{border-color:var(--rec);color:var(--rec)}
+.q .fb{font-size:15px;margin-top:6px}
+.dark .q{border-color:#33353f}.dark .q button{background:#1b1d26;color:#f2f2f5;border-color:#3a3d48}
+.dark .q button.r{border-color:#4fd18b;color:#4fd18b}.dark .q button.w{border-color:#ff6a64;color:#ff6a64}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+fieldset{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);margin:0}
+legend{font-weight:700;padding:0 6px}
+label{display:block;font-size:15px;color:var(--mute);margin-top:10px}
+input,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.wide{grid-column:1/-1}
+.chk label{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;min-height:40px;margin:4px 0}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--rec)}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+#send,#copy{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:12px 22px;font-weight:700;font-size:16px;text-decoration:none;margin:0 8px 8px 0}
+#send{background:var(--rec);color:#fff;border:0}#copy{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+#msg{color:var(--rec);font-weight:500;min-height:1.5em;margin:0}#msg a{color:inherit}
+#out{white-space:pre-wrap;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:15px;margin-top:12px}
+#out:empty{display:none}
+</style>
+</head>
+<body>
+<header id="hero" class="band"><div class="in">
+ <div>
+  <span class="tag">Інформатика · 8 клас · ПР 10</span>
+  <h1>Практична робота 10. Розміщення відеоматеріалів в інтернеті</h1>
+  <p class="meta">Робота на уроці зі смартфона, на оцінку.</p>
+  <p class="meta" style="margin-bottom:.2em">Знадобиться:</p>
+  <ul><li>проєкт VN з практичної роботи 9;</li><li>Google Диск (застосунок або сайт);</li><li>браузер.</li></ul>
+ </div>
+ <svg viewBox="0 0 300 420" role="img" aria-label="Смартфон завантажує відеофайл MP4 у хмару й отримує посилання">
+ <ellipse cx="150" cy="405" rx="110" ry="10" fill="#000" opacity=".35"/>
+ <rect x="45" y="10" width="210" height="390" rx="32" fill="#2a2c35"/>
+ <rect x="49" y="14" width="202" height="382" rx="29" fill="#3a3d48"/>
+ <rect x="58" y="24" width="184" height="362" rx="22" fill="#121318"/>
+ <rect x="110" y="30" width="80" height="12" rx="6" fill="#16171d"/>
+ <path d="M100 150 a34 34 0 0 1 66 -14 a26 26 0 0 1 44 22 a22 22 0 0 1 -6 44 H104 a28 28 0 0 1 -4 -52z" fill="#3b82f6"/>
+ <path d="M150 190 v-44 m-16 16 l16 -16 l16 16" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="86" y="236" width="128" height="58" rx="10" fill="#e5322d"/>
+ <path d="M102 252 h20 l8 8 v20 h-28z" fill="#fff"/>
+ <text x="140" y="271" fill="#fff" font-family="Rubik,sans-serif" font-size="18" font-weight="800">MP4</text>
+ <rect x="72" y="314" width="156" height="40" rx="20" fill="#1f9d55"/>
+ <circle cx="96" cy="334" r="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="108" cy="334" r="8" fill="none" stroke="#fff" stroke-width="3"/>
+ <text x="124" y="340" fill="#fff" font-family="Rubik,sans-serif" font-size="14" font-weight="700">за посиланням</text>
+</svg>
+</div></header>
+<nav id="nav" class="scroll" aria-label="Кроки"><div><a href="#s1">1. Завдання</a><a href="#s2">2. Експорт</a><a href="#s3">3. Google Диск</a><a href="#s4">4. Способи</a><a href="#s5">5. Звіт</a></div></nav>
+<section id="s1" class="band"><div class="in">
+ <span class="tag">Крок 1 · завдання</span>
+ <h2>Практична робота 10. Розміщення відеоматеріалів в інтернеті</h2>
+ <p class="def"><b>Завдання:</b> розмістити відеофільм з ПР 9 в інтернеті та надати доступ до нього.</p>
+ <div class="warn"><b>Безпека.</b> Дотримуйтеся правил роботи з телефоном на уроці. Фільм розміщуємо лише на Google Диску з доступом за посиланням — у відкритий доступ (YouTube, соцмережі) нічого не публікуємо.</div>
+ <h3>Як оцінюється робота (12 балів)</h3>
+ <div class="pts"><div><b>4</b>чек-лист і тест — автоматично</div><div><b>4</b>порівняння і висновок — перевірка відповідей</div><div><b>4</b>посилання, формат, назва, доступ — учитель</div></div>
+</div></section>
+<section id="s2" class="band alt"><div class="in">
+ <span class="tag">Крок 2 · експорт</span>
+ <h2>Експортуйте фільм і перевірте формат</h2>
+ <ol class="steps">
+  <li>Відкрийте у VN проєкт практичної роботи 9.</li>
+  <li>Натисніть кнопку експорту, виберіть <b>720p</b> — це аналог профілю «Інтернет» з підручника. Не згортайте VN, поки триває експорт.</li>
+  <li>Перевірте формат файлу в галереї: Xiaomi — «Ще» → «Деталі», iPhone — ⓘ. Має бути <b>MP4</b>.</li>
+  <li>Якщо формат інший (наприклад, MOV), сконвертуйте файл у MP4 онлайн-конвертером, як на уроці про § 21 (cloudconvert.com або freeconvert.com).</li>
+ </ol>
+</div></section>
+<section id="s3" class="band"><div class="in">
+ <span class="tag">Крок 3 · хмарний диск</span>
+ <h2>Розмістіть фільм на Google Диску</h2>
+ <ol class="steps">
+  <li>Відкрийте Google Диск. Створіть папку <b>«Інформатика 8»</b>: «+» → «Папка».</li>
+  <li>Відкрийте папку і завантажте фільм: «+» → «Завантажити».</li>
+  <li>Перейменуйте файл: ⋮ → «Перейменувати» → <b>«Практична робота 10 Прізвище»</b>, наприклад «Практична робота 10 Коваленко».</li>
+  <li>Надайте доступ: ⋮ → «Поділитися» → «Загальний доступ» → <b>«Усі, хто має посилання»</b>, роль <b>«Читач»</b>. Не «Редактор»: інакше будь-хто з посиланням зможе видалити або замінити ваш файл.</li>
+  <li>Натисніть «Копіювати посилання».</li>
+  <li><b>Перевірте посилання</b>: відкрийте його в браузері в режимі інкогніто (або попросіть сусіда по парті відкрити). Якщо фільм відтворюється без входу в акаунт — доступ налаштовано правильно.</li>
+ </ol>
+</div></section>
+<section id="s4" class="band dark"><div class="in">
+ <span class="tag">Крок 4 · способи розміщення</span>
+ <h2>Порівняйте способи поширити відео</h2>
+ <div class="grid2">
+  <div><h3>Хмарний диск за посиланням</h3>Google Диск, OneDrive. Бачать лише ті, хто має посилання. Якість не змінюється. Доступ можна будь-коли закрити.</div>
+  <div><h3>Відеосервіси</h3>YouTube, Vimeo. Пошук, коментарі, оцінки, велика аудиторія. Сервіс перестискає відео. Потрібен акаунт, є вікові обмеження й правила спільноти.</div>
+  <div><h3>Месенджери</h3>Viber, Telegram. Швидко надіслати конкретним людям. Відео зазвичай стискається, а переслати його далі може будь-хто з отримувачів.</div>
+  <div><h3>Соцмережі</h3>Instagram, TikTok. Найширше поширення, але після публікації ви не контролюєте копії. Потрібна згода всіх, хто в кадрі.</div>
+ </div>
+ <div class="warn">На YouTube відео публікують так: обліковий запис Google → «Створити» → «Завантажити відео» → назва й опис → рівень доступу (приватне, не для всіх, для всіх). На уроці цього <b>не робимо</b> — лише знаємо, як це працює.</div>
+ <div class="quiz" id="quiz1"></div>
+</div></section>
+<section id="s5" class="band alt"><div class="in">
+ <span class="tag">Крок 5 · звіт</span>
+ <h2>Заповніть звіт і надішліть учителю</h2>
+ 
+ 
+ <form class="form" id="f">
+  <fieldset class="wide"><legend>Учень</legend>
+   <div class="row"><div><label for="nm">Прізвище та ім’я</label><input id="nm" autocomplete="name"></div><div><label for="cl">Клас</label><input id="cl" placeholder="8-А"></div></div>
+  </fieldset>
+  <fieldset><legend>Ролик</legend>
+   <label for="lnk">Посилання на ролик (Google Диск)</label><input id="lnk" type="url" inputmode="url" placeholder="https://drive.google.com/…">
+   <p id="lnkw" class="mute" style="font-size:14px;margin:6px 0 0"></p>
+   <p class="mute" style="font-size:15px;margin:14px 0 0">Виконано пунктів: <b id="cnt">0</b></p>
+  </fieldset>
+  <fieldset class="chk"><legend>Що я зробив(-ла)</legend><div id="chk"></div></fieldset>
+  <fieldset class="wide"><legend>Відповіді</legend><label for="a1">Порівняйте розміщення фільму на Google Диску за посиланням і на YouTube для всіх: хто бачить відео, що з якістю, які ризики. Який спосіб ви оберете для фільму з однокласниками і чому?</label><textarea id="a1" rows="4"></textarea><label for="a2">Висновок. Як розмістити аудіо- та відеоматеріали в інтернеті і які переваги різних способів розміщення?</label><textarea id="a2" rows="4"></textarea></fieldset>
+ </form>
+ <p id="msg" aria-live="polite" style="margin-top:16px"></p>
+ <button id="send" type="button">Надіслати звіт учителю</button><button id="copy" type="button">Скопіювати звіт</button>
+ <p class="mute" id="sendhint" style="font-size:15px">Якщо кнопка не спрацює, скопіюйте звіт і надішліть учителю у Viber.</p>
+ <div id="out" aria-live="polite"></div>
+</div></section>
+<footer class="band mute" style="padding-block:24px;font-size:15px"><div class="in">За підручником: Інформатика, 8 клас, О. О. Бондаренко та ін., «Ранок», практична робота 10, с. 148 (пункти про YouTube замінено порівнянням способів розміщення). Оцінка й відгук — на сторінці <a href="../../check/">«Мої результати»</a>.</div></footer>
+
+<script src="../../assets/config.js"></script>
+<script>
+{
+const C={"lesson": "8-pr10-rozmishchennia", "key": "v8-pr10", "title": "Інформатика, 8 клас. Практична робота 10. Розміщення відеоматеріалів в інтернеті", "inputs": ["nm", "cl", "lnk", "a1", "a2"], "answers": [{"id": "a1", "field": "Порівняння"}, {"id": "a2", "field": "Висновок"}], "chk": ["експортовано у 720p", "формат файлу MP4", "створено папку «Інформатика 8»", "файл перейменовано", "доступ: усі, хто має посилання — читач", "посилання перевірено без входу в акаунт"], "quizzes": [{"id": "quiz1", "items": [{"q": "Яку роль доступу треба вибрати, щоб інші могли лише переглядати фільм?", "a": ["Редактор", "Читач", "Власник"], "r": 1, "e": "«Читач» може дивитися, але не змінювати й не видаляти."}, {"q": "Хто побачить файл із доступом «Усі, хто має посилання»?", "a": ["Усі користувачі інтернету через пошук", "Лише власник", "Будь-хто, кому передали посилання"], "r": 2, "e": "Тому посилання передають лише тим, кому довіряють."}, {"q": "Як перевірити, що посилання справді працює для інших?", "a": ["Відкрити його в режимі інкогніто, без входу в акаунт", "Відкрити у своєму Google Диску", "Перейменувати файл"], "r": 0, "e": "В інкогніто ви бачите те саме, що й сторонній користувач."}, {"q": "Що потрібно перед публікацією на YouTube відео, де є однокласники?", "a": ["Нічого, якщо відео коротке", "Їхня згода", "Перейменувати файл"], "r": 1, "e": "Публікувати зображення людей без згоди не можна."}]}]};
+const REPORT_URL=window.REPORT_URL||'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const first={};try{Object.assign(first,JSON.parse(localStorage.getItem(C.key+'-q')||'{}'))}catch(e){}
+const NQ=C.quizzes.reduce((a,q)=>a+q.items.length,0);
+function quiz(id,data){
+ const box=$(id);
+ box.innerHTML='<h3>Перевірте себе</h3>'+data.map((x,i)=>'<div class="q" data-i="'+i+'"><p>'+esc(x.q)+'</p>'+x.a.map((o,j)=>'<button type="button" data-j="'+j+'">'+esc(o)+'</button>').join('')+'<div class="fb"></div></div>').join('');
+ box.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const q=b.closest('.q'),x=data[+q.dataset.i],j=+b.dataset.j;
+  const k=id+'-'+q.dataset.i;if(!(k in first)){first[k]=j===x.r;try{localStorage.setItem(C.key+'-q',JSON.stringify(first))}catch(e){}}
+  q.querySelectorAll('button').forEach(k=>k.classList.remove('r','w'));
+  b.classList.add(j===x.r?'r':'w');
+  q.querySelector('.fb').textContent=j===x.r?'Правильно. '+x.e:'Ще раз подумайте.';
+ });
+}
+C.quizzes.forEach(q=>quiz(q.id,q.items));
+$('chk').innerHTML=C.chk.map((c,i)=>'<label><input type="checkbox" id="c'+i+'"> '+esc(c)+'</label>').join('');
+const ids=C.inputs;
+try{const s=JSON.parse(localStorage.getItem(C.key)||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});(s.chk||[]).forEach(i=>{const c=$('c'+i);if(c)c.checked=true})}catch(e){}
+const used=()=>C.chk.map((c,i)=>$('c'+i).checked?i:-1).filter(i=>i>=0);
+function upd(){
+ try{const s={chk:used()};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem(C.key,JSON.stringify(s))}catch(e){}
+ $('cnt').textContent=used().length+' з '+C.chk.length;
+ const l=$('lnk').value.trim();
+ $('lnkw').textContent=l&&!/^https:\/\/(drive|docs)\.google\.com\//.test(l)?'Схоже, це не посилання на Google Диск. Перевірте його.':'';
+}
+$('f').addEventListener('input',upd);$('f').addEventListener('change',upd);$('f').addEventListener('submit',e=>e.preventDefault());upd();
+function myCode(){let c='';try{c=localStorage.getItem('student-code')||''}catch(e){}
+ if(!/^[A-Z0-9]{6}$/.test(c)){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(6));c=[...r].map(x=>A[x%32]).join('');try{localStorage.setItem('student-code',c)}catch(e){}}
+ return c}
+function parts(){
+ const v=i=>$(i).value.trim()||'—';
+ const n=Object.keys(first).length,ok=Object.values(first).filter(Boolean).length;
+ const f={'Клас':v('cl'),'ПІ':v('nm'),'Посилання на ролик':v('lnk'),'Виконано':used().map(i=>C.chk[i]).join('; ')||'—',
+  'Тест':ok+' з '+NQ+' з першої спроби'+(n<NQ?' (відповідей: '+n+')':'')};
+ C.answers.forEach(a=>f[a.field]=v(a.id));
+ return f;
+}
+if(!REPORT_URL){$('send').hidden=true;$('sendhint').hidden=true}
+$('send').addEventListener('click',async()=>{
+ if(!$('nm').value.trim()||!$('cl').value.trim()){$('msg').style.color='';$('msg').textContent='Вкажіть прізвище, ім’я та клас угорі звіту.';$('nm').focus();return}
+ const fields=parts(),b=$('send');
+ b.disabled=true;b.textContent='Надсилаю…';$('msg').textContent='';
+ try{
+  await fetch(REPORT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lesson:C.lesson,code:myCode(),fields})});
+  const t=new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+  $('msg').style.color='var(--ok)';$('msg').innerHTML='Звіт надіслано о '+t+'. Ваш код: <b>'+myCode()+'</b> — запишіть його. Оцінка й відгук з’являться на сторінці <a href="../../check/">«Мої результати»</a> після перевірки.';b.textContent='Надіслати ще раз';
+ }catch(e){$('msg').style.color='';$('msg').textContent='Не вдалося надіслати. Перевірте інтернет або скопіюйте звіт і надішліть у Viber.';b.textContent='Надіслати звіт учителю'}
+ b.disabled=false;
+});
+function report(){const f=parts();return [C.title,'Учень: '+f['ПІ']+', '+f['Клас'],''].concat(Object.keys(f).filter(k=>k!=='ПІ'&&k!=='Клас').map(k=>k+': '+f[k])).join('\n')}
+$('copy').addEventListener('click',async()=>{
+ const t=report();$('out').textContent=t;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопійовано ✓'}
+ catch(e){$('copy').textContent='Виділіть текст нижче і скопіюйте';const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ setTimeout(()=>$('copy').textContent='Скопіювати звіт',2500);
+});
+}
+</script>
+
+</body>
+</html>

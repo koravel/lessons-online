@@ -1,3 +1,4 @@
 *.zip
 .claude/settings.local.json
 old/
+__pycache__/
