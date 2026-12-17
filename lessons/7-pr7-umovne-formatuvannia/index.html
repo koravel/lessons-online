@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../assets/lessons.js"></script>
+<script src="../../assets/gate.js" data-lesson="7-pr7-umovne-formatuvannia"></script>
+<title>ПР 7. Функції табличного процесора. Умовне форматування</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2733;--muted:#5b6776;--line:#dfe4ea;--acc:#0f766e;--acc-ink:#fff;--ok:#166534;--okbg:#e7f6ec;--bad:#9b1c1c;--badbg:#fdecec;--code:#eef2f6;--warn:#7a4b00;--warnbg:#fff4de}
+@media (prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1a212a;--ink:#e8edf2;--muted:#9aa7b5;--line:#2c3643;--acc:#2dd4bf;--acc-ink:#06201d;--ok:#86efac;--okbg:#12301f;--bad:#fca5a5;--badbg:#3a1717;--code:#232c37;--warn:#fcd34d;--warnbg:#3a2d10}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header.top{padding:8px 0 4px}
+.badge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--code);color:var(--muted);border:1px solid var(--line)}
+h1{font-size:24px;line-height:1.25;margin:10px 0 6px}
+h2{font-size:19px;margin:28px 0 10px}
+h3{font-size:17px;margin:0 0 8px;display:flex;gap:10px;align-items:flex-start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:14px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
+.note{border-left:4px solid var(--acc);background:var(--card);padding:10px 14px;border-radius:8px;margin:12px 0;border:1px solid var(--line);border-left-width:4px}
+.warn{border-left-color:#d99a00;background:var(--warnbg);color:var(--warn)}
+.muted{color:var(--muted);font-size:14px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+code{background:var(--code);padding:1px 6px;border-radius:6px;word-break:break-word}
+.fbox{display:flex;gap:8px;align-items:stretch;margin:8px 0}
+.fbox code{flex:1;padding:9px 10px;border-radius:10px;display:block;white-space:pre-wrap;word-break:break-all}
+.copy{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 12px;min-height:44px;font:inherit;font-size:14px}
+table.d{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+table.d th,table.d td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.d td:first-child,table.d th:first-child{text-align:left}
+table.d th{background:var(--code)}
+.scroll{overflow-x:auto}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+.done{display:flex;gap:10px;align-items:center;margin-top:10px;color:var(--muted);font-size:15px;min-height:44px}
+.done input{width:22px;height:22px}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 8px;font-weight:600}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;min-height:44px;cursor:pointer}
+.opt input{margin-top:3px;width:20px;height:20px;flex:none}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.fb{font-size:14px;margin-top:4px;min-height:1em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+label.f{display:block;font-weight:600;margin:14px 0 4px}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:14px}
+input[type=text],input[type=url],input[type=number],textarea,select{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.checks .opt{margin:4px 0}
+button.send{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font:inherit;font-weight:700;font-size:17px;margin-top:18px}
+button.send[disabled]{opacity:.55}
+#status{margin-top:12px;padding:12px 14px;border-radius:10px;display:none}
+#status.ok{display:block;background:var(--okbg);color:var(--ok)}
+#status.err{display:block;background:var(--badbg);color:var(--bad)}
+#status.info{display:block;background:var(--code);color:var(--ink)}
+pre#out{white-space:pre-wrap;word-break:break-word;font-size:13px;background:var(--code);padding:10px;border-radius:10px;display:none}
+pre#dry{white-space:pre-wrap;word-break:break-word;font-size:13px;background:var(--code);padding:10px;border-radius:10px;display:none}
+footer{margin:28px 0 12px;font-size:13px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="badge">7 клас · Практична робота 7 · онлайн</span>
+  <h1>Практична робота 7. Використання функцій табличного процесора. Умовне форматування</h1>
+  <p class="muted">Підручник, § 24–26, с. 148–159. Працюємо на телефоні в Google Таблицях. Орієнтовно 35–40 хвилин.</p>
+</header>
+<main id="app"></main>
+<footer>Підручник: Бондаренко О. О. та ін. «Інформатика, 7 клас», Ранок, 2024. Сторінка адаптована для роботи на смартфоні в Google Таблицях.</footer>
+</div>
+<script>
+window.__LESSON__ = {"id": "7-pr7-umovne-formatuvannia", "goal": "<p>Створити в Google Таблицях сторінку шкільного журналу, де <b>підсумкові оцінки, кількість відсутніх і кількість учнів за рівнями навчальних досягнень рахуються автоматично<\/b>, а колір оцінки змінюється сам — завдяки умовному форматуванню.<\/p>", "theory": "<ul><li><b>Функція<\/b> має назву й аргументи в дужках: <code>AVERAGE(C2:F2)<\/code>. Кілька аргументів розділяють «;».<\/li><li><code>AVERAGE<\/code> — середнє арифметичне (текст, наприклад «н», ігнорує); <code>ROUND(число; k)<\/code> — округлення до k знаків після коми.<\/li><li><code>COUNTIF(діапазон; умова)<\/code> — скільки клітинок задовольняють одну умову; <code>COUNTIFS(діапазон1; умова1; діапазон2; умова2)<\/code> — кілька умов одночасно.<\/li><li>Рівні навчальних досягнень: початковий — 1–3, середній — 4–6, достатній — 7–9, високий — 10–12.<\/li><li><b>Умовне форматування<\/b> — автоматична зміна вигляду клітинки залежно від умови.<\/li><\/ul><div class=\"note warn\"><b>Розділювач у формулах.<\/b> У таблиці з українськими налаштуваннями аргументи розділяють «;». Якщо таблиця пише про помилку формули — спробуй замінити «;» на «,». Літеру «н» у формулах пиши українську.<\/div>", "steps": [{"title": "Створи таблицю", "html": "<p>Відкрий застосунок <b>Google Таблиці<\/b> (або <code>sheets.new<\/code> у браузері) і створи порожню таблицю. Торкнись назви вгорі й назви файл: <b>Практична робота 7 Прізвище<\/b> (своє прізвище).<\/p><p class=\"muted\">Правило безпеки: тримай телефон на зручній відстані й кожні 15–20 хвилин відпочивай очима.<\/p>"}, {"title": "Заголовки таблиці", "html": "<p>Заповни перший рядок: <code>A1<\/code> — «№», <code>B1<\/code> — «Прізвище», <code>C1<\/code>…<code>F1<\/code> — дати <code>18.11<\/code>, <code>25.11<\/code>, <code>02.12<\/code>, <code>09.12<\/code>, <code>G1<\/code> — «Підсумкова».<\/p>"}, {"title": "Внеси дані журналу", "html": "<p>У стовпець <b>B<\/b> (рядки 2–8) впиши прізвища, а в <b>C:F<\/b> — оцінки <b>саме в такому порядку<\/b> (абетку наведемо наступним кроком). «н» — відсутній(я), українська літера; якщо клавіатура зробить її великою «Н» — нічого страшного.<\/p><div class=\"scroll\"><table class=\"d\"><tr><th>Прізвище<\/th><th>18.11<\/th><th>25.11<\/th><th>02.12<\/th><th>09.12<\/th><\/tr><tr><td>Шевчук<\/td><td>7<\/td><td>н<\/td><td>8<\/td><td>9<\/td><\/tr><tr><td>Бойко<\/td><td>10<\/td><td>11<\/td><td>н<\/td><td>12<\/td><\/tr><tr><td>Мельник<\/td><td>3<\/td><td>2<\/td><td>н<\/td><td>4<\/td><\/tr><tr><td>Гончар<\/td><td>8<\/td><td>7<\/td><td>9<\/td><td>н<\/td><\/tr><tr><td>Савчук<\/td><td>9<\/td><td>10<\/td><td>8<\/td><td>9<\/td><\/tr><tr><td>Ковальчук<\/td><td>5<\/td><td>н<\/td><td>6<\/td><td>4<\/td><\/tr><tr><td>Дяченко<\/td><td>6<\/td><td>5<\/td><td>н<\/td><td>7<\/td><\/tr><\/table><\/div>"}, {"title": "Відсортуй прізвища за абеткою", "html": "<ol><li>Торкнись номера рядка <b>1<\/b> й вибери «Закріпити» (Freeze), щоб заголовки не рухались.<\/li><li>Торкнись літери стовпця <b>B<\/b> і в меню вибери «Сортувати від А до Я» (Sort A → Z).<\/li><\/ol><p>Має вийти порядок: Бойко, Гончар, Дяченко, Ковальчук, Мельник, Савчук, Шевчук. Усі оцінки мають піти за своїми прізвищами.<\/p><p class=\"muted\">Якщо сортування на твоєму телефоні не виходить — перепиши рядки в цьому порядку вручну.<\/p>"}, {"title": "Пронумеруй учнів автозаповненням", "html": "<p>У <code>A2<\/code> введи <code>1<\/code>, у <code>A3<\/code> — <code>2<\/code>. Виділи обидві клітинки й потягни за маркер у куті виділення вниз до <code>A8<\/code>: таблиця сама продовжить нумерацію до 7.<\/p><p class=\"muted\">Не вийшло з маркером — введи числа 3–7 вручну.<\/p>"}, {"title": "Підсумкова оцінка", "html": "<p>У <code>G2<\/code> введи формулу — середнє арифметичне оцінок, округлене до цілого:<\/p><div class=\"fbox\"><code>=ROUND(AVERAGE(C2:F2);0)<\/code><button type=\"button\" class=\"copy\">Копіювати<\/button><\/div><p>Скопіюй її вниз до <code>G8<\/code>. Перевір себе: у Бойка (рядок 2) має вийти <b>11<\/b>. Відсутність («н») у середнє не входить.<\/p>"}, {"title": "Скільки відсутніх у кожен день", "html": "<p>Рядок 9 залиш порожнім. У <code>B10<\/code> напиши «Відсутні», а в <code>C10<\/code> введи:<\/p><div class=\"fbox\"><code>=COUNTIF(C2:C8;\"н\")<\/code><button type=\"button\" class=\"copy\">Копіювати<\/button><\/div><p>Скопіюй формулу вправо до <code>F10<\/code>. Перевір: за 25.11 мають бути <b>2<\/b> відсутні.<\/p>"}, {"title": "Скільки учнів на кожному рівні", "html": "<p>У <code>B12<\/code>…<code>B15<\/code> підпиши рядки: «Початковий рівень (менше 4)», «Середній рівень (4–6)», «Достатній рівень (7–9)», «Високий рівень (більше 9)». У <code>C12<\/code>…<code>C15<\/code> введи формули:<\/p><div class=\"fbox\"><code>=COUNTIF($G$2:$G$8;\"&lt;4\")<\/code><button type=\"button\" class=\"copy\">Копіювати<\/button><\/div><div class=\"fbox\"><code>=COUNTIFS($G$2:$G$8;\"&gt;=4\";$G$2:$G$8;\"&lt;=6\")<\/code><button type=\"button\" class=\"copy\">Копіювати<\/button><\/div><div class=\"fbox\"><code>=COUNTIFS($G$2:$G$8;\"&gt;=7\";$G$2:$G$8;\"&lt;=9\")<\/code><button type=\"button\" class=\"copy\">Копіювати<\/button><\/div><div class=\"fbox\"><code>=COUNTIF($G$2:$G$8;\"&gt;9\")<\/code><button type=\"button\" class=\"copy\">Копіювати<\/button><\/div><p>Перевір себе: сума чотирьох чисел має дорівнювати кількості учнів — <b>7<\/b>.<\/p>"}, {"title": "Умовне форматування підсумкових оцінок", "html": "<p>Виділи діапазон <code>G2:G8<\/code>. Торкнись «Формат» (значок <b>A<\/b> з рисочками) і знайди пункт «Умовне форматування» (Conditional formatting) → «Додати правило». Створи чотири правила (колір — це <b>колір тексту<\/b>):<\/p><div class=\"scroll\"><table class=\"d\"><tr><th>Рівень<\/th><th>Умова<\/th><th>Значення<\/th><th>Колір тексту<\/th><\/tr><tr><td>Високий<\/td><td>Більше ніж<\/td><td>9<\/td><td>червоний<\/td><\/tr><tr><td>Достатній<\/td><td>Між<\/td><td>7 і 9<\/td><td>синій<\/td><\/tr><tr><td>Середній<\/td><td>Між<\/td><td>4 і 6<\/td><td>зелений<\/td><\/tr><tr><td>Початковий<\/td><td>Менше ніж<\/td><td>4<\/td><td>чорний<\/td><\/tr><\/table><\/div><p>У Google Таблицях правила перевіряються зверху вниз, і діє <b>перше<\/b>, умова якого справджується. Тут правила не перетинаються, бо підсумкові оцінки — цілі числа.<\/p><div class=\"note warn\">Назви пунктів меню можуть трохи відрізнятися на Android (Xiaomi) та iPhone. Якщо в застосунку немає умовного форматування, зроби цей крок на комп’ютері чи планшеті в браузері або напиши у висновку, що саме не вийшло.<\/div><p>Перевір: зміни оцінку в <code>C5<\/code> на 12 — колір підсумкової оцінки може змінитись. Потім поверни 5.<\/p>"}, {"title": "Відкрий доступ за посиланням", "html": "<p>Торкнись «Поділитися» (значок із людиною) → «Загальний доступ» → <b>«Усі, хто має посилання»<\/b> → роль <b>«Читач»<\/b> (Viewer). Скопіюй посилання.<\/p><div class=\"note warn\"><b>Не «Редактор»!<\/b> Інакше хтось зможе зіпсувати твою таблицю.<\/div>"}, {"title": "Заповни звіт нижче", "html": "<p>Спочатку дай відповіді на питання тесту, потім заповни поля звіту. Числові відповіді бери зі своєї таблиці.<\/p>"}], "quiz": [{"q": "Яка формула обчислює підсумкову оцінку як <b>округлене до цілого середнє арифметичне<\/b> оцінок із діапазону C2:F2?", "options": ["=ROUND(AVERAGE(C2:F2);0)", "=AVERAGE(ROUND(C2:F2))", "=SUM(C2:F2)/4", "=COUNT(C2:F2)"], "correct": 0, "why": "AVERAGE знаходить середнє, а ROUND округлює його до 0 знаків після коми."}, {"q": "Що робить формула <code>=COUNTIF(C2:C8;\"н\")<\/code>?", "options": ["Рахує, скільки клітинок діапазону C2:C8 містять «н»", "Додає всі числа діапазону C2:C8", "Знаходить найбільше значення в C2:C8", "Замінює «н» на нуль"], "correct": 0, "why": "COUNTIF рахує клітинки діапазону, що відповідають умові."}, {"q": "Яка функція потрібна, щоб порахувати оцінки <b>від 7 до 9 включно<\/b>?", "options": ["COUNTIFS — вона перевіряє кілька умов одночасно", "ROUND", "AVERAGE", "COUNTIF із одним аргументом"], "correct": 0, "why": "Умов дві (не менше 7 і не більше 9), тому потрібна COUNTIFS."}, {"q": "Що таке умовне форматування?", "options": ["Автоматична зміна вигляду клітинки залежно від певної умови", "Ручне фарбування клітинок", "Сортування даних за абеткою", "Об’єднання клітинок"], "correct": 0, "why": "Умовний формат застосовується сам, коли значення клітинки відповідає умові."}, {"q": "У Google Таблицях одна клітинка підпадає під кілька правил умовного форматування. Яке правило діє?", "options": ["Перше зверху в списку, умова якого справджується", "Останнє створене", "Те, що змінює колір на червоний", "Усі правила діють однаково"], "correct": 0, "why": "Правила перевіряються по черзі зверху вниз, і формат визначає перше правило, що спрацювало."}], "fields": [{"name": "Посилання на таблицю", "type": "url", "label": "Посилання на твою таблицю", "hint": "Доступ: «Усі, хто має посилання» — «Читач»"}, {"name": "Виконано", "type": "checks", "label": "Що ти виконав(ла)? Познач чесно", "options": [{"value": "таблицю створено", "label": "Створив(ла) таблицю журналу: 7 учнів, 4 дати"}, {"value": "відсортовано", "label": "Відсортував(ла) прізвища за абеткою"}, {"value": "автозаповнення", "label": "Пронумерував(ла) учнів автозаповненням"}, {"value": "ROUND", "label": "Порахував(ла) підсумкові оцінки (ROUND і AVERAGE)"}, {"value": "COUNTIF", "label": "Порахував(ла) відсутніх і початковий та високий рівні (COUNTIF)"}, {"value": "COUNTIFS", "label": "Порахував(ла) середній і достатній рівні (COUNTIFS)"}, {"value": "умовне форматування", "label": "Налаштував(ла) умовне форматування оцінок"}, {"value": "збережено", "label": "Назвав(ла) файл і відкрив(ла) доступ за посиланням (Читач)"}]}, {"name": "Підсумкова Ковальчук", "type": "number", "label": "Яка підсумкова оцінка в учня Ковальчука?", "hint": "Число зі стовпця G твоєї таблиці"}, {"name": "Відсутніх 02.12", "type": "number", "label": "Скільки учнів були відсутні 02.12?"}, {"name": "Середній рівень", "type": "number", "label": "Скільки учнів мають середній рівень (4–6 балів)?"}, {"name": "Висновок", "type": "textarea", "label": "Висновок", "hint": "3–4 речення власними словами: які функції ти використав(ла) і для чого; яка з них має найбільше аргументів; що дало умовне форматування. Якщо щось не вийшло на телефоні — напиши що саме."}]};
+</script>
+<script src="../../assets/config.js"></script>
+<script>
+(function(){
+const L = window.__LESSON__;
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(L.id+':'+k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(L.id+':'+k,JSON.stringify(v))}catch(e){}}
+};
+const app = $('#app');
+let html = '';
+
+// ---- розділи теорії / кроків
+html += '<h2>Мета</h2><div class="card">'+L.goal+'</div>';
+if(L.theory){ html += '<h2>Пригадаймо</h2><div class="card">'+L.theory+'</div>'; }
+html += '<h2>Хід роботи</h2>';
+L.steps.forEach((s,i)=>{
+  html += '<section class="card step" data-i="'+i+'"><h3><span class="n">'+(i+1)+'</span><span>'+s.title+'</span></h3>'+s.html+
+    '<label class="done"><input type="checkbox" data-step="'+i+'"> Зроблено</label></section>';
+});
+// ---- тест
+html += '<h2>Тест</h2><div class="card" id="quiz"><p class="muted">Відповідай по одному питанню. Рахується перша спроба, але помилку можна виправити й подивитись пояснення.</p></div>';
+// ---- звіт
+html += '<h2>Звіт</h2><form class="card" id="rep" novalidate>'+
+  '<label class="f" for="cls">Клас<span class="hint">наприклад, 7-Б</span></label><input id="cls" name="Клас" type="text" autocomplete="off" required>'+
+  '<label class="f" for="pi">Прізвище та ім’я</label><input id="pi" name="ПІ" type="text" autocomplete="name" required>';
+L.fields.forEach((f,i)=>{
+  const id='f'+i, req = f.required===false?'':' required';
+  html += '<label class="f" for="'+id+'">'+f.label+(f.hint?'<span class="hint">'+f.hint+'</span>':'')+'</label>';
+  if(f.type==='textarea') html += '<textarea id="'+id+'" data-name="'+esc(f.name)+'"'+req+' placeholder="'+esc(f.placeholder||'')+'"></textarea>';
+  else if(f.type==='number') html += '<input id="'+id+'" data-name="'+esc(f.name)+'" type="number" inputmode="decimal" step="any"'+req+'>';
+  else if(f.type==='url') html += '<input id="'+id+'" data-name="'+esc(f.name)+'" type="url" inputmode="url" placeholder="https://docs.google.com/spreadsheets/…"'+req+'>';
+  else if(f.type==='checks'){
+    html += '<div class="checks" id="'+id+'" data-name="'+esc(f.name)+'" data-checks="1">'+f.options.map((o,j)=>
+      '<label class="opt"><input type="checkbox" value="'+esc(o.value)+'"><span>'+o.label+'</span></label>').join('')+'</div>';
+  } else html += '<input id="'+id+'" data-name="'+esc(f.name)+'" type="text"'+req+'>';
+});
+html += '<div id="msg"></div><button class="send" type="submit" id="go">Надіслати звіт учителю</button><div id="status" role="status" aria-live="polite"></div><pre id="dry"></pre>'+
+  '<button class="copy" type="button" id="cp" style="width:100%;margin-top:10px">Скопіювати звіт</button><p class="muted">Якщо надіслати не вдається — скопіюйте звіт і надішліть його вчителеві у Viber.</p><pre id="out"></pre></form>';
+app.innerHTML = html;
+
+// ---- копіювання
+app.addEventListener('click',e=>{
+  const b=e.target.closest('.copy'); if(!b) return;
+  const t=b.parentElement.querySelector('code').textContent;
+  const ok=()=>{b.textContent='Скопійовано ✓';setTimeout(()=>b.textContent='Копіювати',1500)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,()=>fallback())}else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){b.textContent='Виділи й скопіюй вручну'}ta.remove()}
+});
+
+// ---- прогрес кроків
+const doneSteps = store.get('steps')||{};
+app.querySelectorAll('input[data-step]').forEach(cb=>{
+  cb.checked=!!doneSteps[cb.dataset.step];
+  cb.addEventListener('change',()=>{doneSteps[cb.dataset.step]=cb.checked;store.set('steps',doneSteps)});
+});
+
+// ---- тест
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const quizState = L.quiz.map(()=>({tries:0,first:null,done:false}));
+const quiz = $('#quiz');
+L.quiz.forEach((q,qi)=>{
+  const opts = shuffle(q.options.map((t,i)=>({t,i})));
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML='<p>'+(qi+1)+'. '+q.q+'</p>'+opts.map(o=>'<label class="opt"><input type="radio" name="q'+qi+'" value="'+o.i+'"><span>'+o.t+'</span></label>').join('')+'<div class="fb" aria-live="polite"></div>';
+  d.addEventListener('change',e=>{
+    const inp=e.target; if(inp.type!=='radio')return;
+    const st=quizState[qi], fb=$('.fb',d), pick=+inp.value, lab=inp.closest('.opt');
+    if(st.done) return;
+    st.tries++;
+    if(pick===q.correct){
+      st.done=true; if(st.first===null) st.first=true;
+      lab.classList.add('right'); fb.className='fb ok'; fb.textContent='Правильно. '+q.why;
+      d.querySelectorAll('input').forEach(i=>i.disabled=true);
+    } else {
+      if(st.first===null) st.first=false;
+      lab.classList.add('wrong'); inp.disabled=true; fb.className='fb no'; fb.textContent='Ні, спробуй ще раз.';
+    }
+    updateSend();
+  });
+  quiz.appendChild(d);
+});
+function quizResult(){
+  const n=quizState.length, ok=quizState.filter(s=>s.first===true).length, answered=quizState.filter(s=>s.done).length;
+  return {n,ok,answered,text: ok+' з '+n+' з першої спроби (відповідей: '+answered+')'};
+}
+
+// ---- чернетка полів
+const form=$('#rep');
+const draft=store.get('draft')||{};
+form.querySelectorAll('input[type=text],input[type=url],input[type=number],textarea').forEach(el=>{
+  const k=el.id; if(draft[k]!=null) el.value=draft[k];
+  el.addEventListener('input',()=>{draft[k]=el.value;store.set('draft',draft);updateSend()});
+});
+form.querySelectorAll('[data-checks] input').forEach(cb=>cb.addEventListener('change',updateSend));
+
+function collect(){
+  const out={lesson:L.id};
+  out['Клас']=$('#cls').value.trim();
+  out['ПІ']=$('#pi').value.trim().replace(/\s+/g,' ');
+  form.querySelectorAll('[data-name]').forEach(el=>{
+    if(el.dataset.checks) out[el.dataset.name]=[...el.querySelectorAll('input:checked')].map(i=>i.value).join('; ');
+    else out[el.dataset.name]=el.value.trim();
+  });
+  out['Тест']=quizResult().text;
+  return out;
+}
+function problems(){
+  const p=[];
+  if(!$('#cls').value.trim()) p.push('вкажи клас');
+  if(!$('#pi').value.trim()) p.push('вкажи прізвище та ім’я');
+  if(quizResult().answered<quizState.length) p.push('дай відповідь на всі питання тесту');
+  L.fields.forEach((f,i)=>{
+    const el=$('#f'+i); if(f.required===false||f.type==='checks') return;
+    const v=el.value.trim();
+    if(!v) p.push('заповни «'+f.name+'»');
+    else if(f.type==='url' && !/^https:\/\/(docs|drive)\.google\.com\//.test(v)) p.push('посилання має бути на Google Таблицю (docs.google.com)');
+  });
+  return p;
+}
+function updateSend(){ /* кнопка завжди доступна; підказки показуємо при натисканні */ }
+
+function reportUrl(){
+  try{ if(typeof REPORT_URL!=='undefined') return REPORT_URL; }catch(e){}
+  return window.REPORT_URL || (window.CONFIG&&window.CONFIG.REPORT_URL) || '';
+}
+// ===== ВІДПРАВКА у форматі збирача: {lesson, code, fields}; fields починаються з «Клас», «ПІ» =====
+function myCode(){let c='';try{c=localStorage.getItem('student-code')||''}catch(e){}
+  if(!/^[A-Z0-9]{6}$/.test(c)){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(6));c=[...r].map(x=>A[x%32]).join('');try{localStorage.setItem('student-code',c)}catch(e){}}
+  return c}
+function fieldsOf(payload){const f={};Object.keys(payload).forEach(k=>{if(k!=='lesson')f[k]=payload[k]});return f}
+async function sendReport(payload){
+  const url=reportUrl();
+  if(!url || /[?&]dry\b/.test(location.search)) throw new Error('NO_URL');
+  await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lesson:payload.lesson,code:myCode(),fields:fieldsOf(payload)})});
+}
+// ==============================================================================
+const status=$('#status'), dry=$('#dry'), go=$('#go');
+if(!reportUrl() && !/[?&]dry\b/.test(location.search)) go.hidden=true;
+$('#cp').addEventListener('click',async()=>{
+  const f=fieldsOf(collect()), b=$('#cp'), out=$('#out');
+  const txt=[document.title,'Учень: '+(f['ПІ']||'—')+', '+(f['Клас']||'—'),''].concat(Object.keys(f).filter(k=>k!=='ПІ'&&k!=='Клас').map(k=>k+': '+(f[k]||'—'))).join('\n');
+  out.style.display='block'; out.textContent=txt;
+  try{await navigator.clipboard.writeText(txt);b.textContent='Скопійовано ✓'}
+  catch(e){b.textContent='Виділіть текст нижче й скопіюйте';const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  setTimeout(()=>b.textContent='Скопіювати звіт',2500);
+});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const p=problems();
+  if(p.length){status.className='err';status.textContent='Ще треба: '+p.slice(0,4).join('; ')+(p.length>4?' … (і ще '+(p.length-4)+')':'')+'.';return}
+  const payload=collect();
+  go.disabled=true; status.className='info'; status.textContent='Надсилаю…';
+  try{
+    await sendReport(payload);
+    status.className='ok'; status.innerHTML='Звіт надіслано о '+new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})+'. Ваш код: <b>'+myCode()+'</b> — запишіть його. Відгук учителя з’явиться на сторінці <a href="../../check/">«Мої результати»</a> після перевірки.'; go.textContent='Надіслати ще раз';
+    store.set('sent',{t:Date.now()});
+  }catch(err){
+    if(String(err.message)==='NO_URL'){
+      status.className='info'; status.textContent='Тестовий режим: адресу збирача не налаштовано, нижче — що було б надіслано.';
+      dry.style.display='block'; dry.textContent=JSON.stringify(payload,null,2);
+    } else { status.className='err'; status.textContent='Не вдалося надіслати. Перевір інтернет і натисни ще раз.'; }
+  }finally{ go.disabled=false; }
+});
+})();
+</script>
+</body>
+</html>
