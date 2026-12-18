@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>§ 15. Форматування символів</title>
+<meta name="claude:search" content="Урок інформатики для 5 класу для самостійної роботи зі смартфона: виділення фрагментів тексту, копіювання, вирізання й вставлення, виправлення помилок і форматування символів у Google Документах (шрифт, розмір, накреслення, колір, надрядкові й підрядкові знаки), міні-тести і звіт для вчителя.">
+<script src="../../assets/lessons.js"></script>
+<script src="../../assets/gate.js" data-lesson="5-15-formatuvannia"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#16171d,#eceef3);--mute:light-dark(#5b5e6b,#a5a9b6);--rec:#e5322d;--deep:light-dark(#16171d,#0b0c10);--pale:light-dark(#fff1ee,#2a1716);--line:light-dark(#e4e4ea,#2b2d36);--card:light-dark(#ffffff,#1a1c23);--ok:light-dark(#0b7a3e,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h2{font-size:clamp(28px,5vw,42px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.in{max-width:1080px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:16px}.mute{color:var(--mute)}.tag{display:inline-block;background:var(--rec);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:15px;margin-bottom:12px}
+button,input,select{font:inherit;font-size:16px}button{min-height:44px;border-radius:10px;cursor:pointer}:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#hero{background:var(--deep);color:#f2f2f5}
+#hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#hero h1{font-size:clamp(32px,6vw,52px);font-weight:800;color:#fff}
+#hero .meta{color:#c9cbd4}#hero ul{padding-left:1.1em;margin:.4em 0 0;color:#e2e3ea}
+#hero svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.ph{animation:mv 4s linear infinite}@keyframes mv{from{transform:translateX(0)}to{transform:translateX(150px)}}
+@media(max-width:700px){#hero .in{grid-template-columns:1fr}#hero svg{max-width:230px}}
+#nav{background:var(--rec);padding:10px max(5vw,16px)}
+#nav div{display:flex;gap:8px;max-width:1080px;margin:0 auto}
+#nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.16);font-size:15px}
+.alt{background:var(--pale)}
+.dark{background:var(--deep);color:#f2f2f5}.dark .mute{color:#b9bcc8}.dark .warn{background:#1b1d26;color:#f2f2f5}.dark a{color:#ff8f8a}
+.def{background:var(--pale);border-radius:16px;padding:16px 18px;margin:14px 0;font-size:18px;max-width:none}
+.dark .def{background:#2a1716;color:#fff}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.terms div{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.terms b{display:block;font-size:18px;margin-bottom:4px}
+.warn{border-left:5px solid var(--rec);background:var(--card);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0;max-width:760px}
+.task{background:var(--card);border-radius:16px;padding:18px;margin-top:14px;border:2px solid var(--line);max-width:760px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;max-width:760px}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 52px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--rec);color:#fff;font-weight:700;display:grid;place-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.grid2>div{border-radius:14px;padding:16px;background:var(--card);border:2px solid var(--line)}
+.dark .grid2>div{background:#23252f;border:0;border-top:5px solid var(--rec)}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.pts div{background:var(--deep);color:#fff;border-radius:14px;padding:14px}
+.pts b{display:block;font-size:32px;color:#ff8f8a;line-height:1}
+@media(max-width:700px){.grid2,.pts{grid-template-columns:1fr}}
+.quiz{margin-top:22px}.q{border-top:1px solid var(--line);padding:14px 0}.q p{font-weight:500;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.q button.r{border-color:var(--ok);color:var(--ok);font-weight:500}.q button.w{border-color:var(--rec);color:var(--rec)}
+.q .fb{font-size:15px;margin-top:6px}
+.dark .q{border-color:#33353f}.dark .q button{background:#1b1d26;color:#f2f2f5;border-color:#3a3d48}
+.dark .q button.r{border-color:#4fd18b;color:#4fd18b}.dark .q button.w{border-color:#ff6a64;color:#ff6a64}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+fieldset{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);margin:0}
+legend{font-weight:700;padding:0 6px}
+label{display:block;font-size:15px;color:var(--mute);margin-top:10px}
+input,textarea{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.wide{grid-column:1/-1}
+.chk label{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px;min-height:40px;margin:4px 0}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--rec)}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+#send,#copy{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:12px 22px;font-weight:700;font-size:16px;text-decoration:none;margin:0 8px 8px 0}
+#send{background:var(--rec);color:#fff;border:0}#copy{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+#msg{color:var(--rec);font-weight:500;min-height:1.5em;margin:0}#msg a{color:inherit}
+#out{white-space:pre-wrap;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:15px;margin-top:12px}
+#out:empty{display:none}
+</style>
+</head>
+<body>
+<header id="hero" class="band"><div class="in">
+ <div>
+  <span class="tag">Інформатика · 5 клас · § 15</span>
+  <h1>Робота з фрагментами тексту. Редагування та форматування символів</h1>
+  <p class="meta">Урок для самостійної роботи зі смартфона. Приблизно 35–40 хвилин.</p>
+  <p class="meta" style="margin-bottom:.2em">Знадобиться:</p>
+  <ul><li>застосунок Google Документи (увійдіть у свій акаунт);</li><li>інтернет;</li><li>підручник, с. 83–89.</li></ul>
+ </div>
+ <svg viewBox="0 0 300 420" role="img" aria-label="Смартфон із текстовим документом: виділене слово і панель форматування з кнопками жирного, курсиву й підкреслення">
+ <ellipse cx="150" cy="405" rx="110" ry="10" fill="#000" opacity=".35"/>
+ <rect x="45" y="10" width="210" height="390" rx="32" fill="#2a2c35"/>
+ <rect x="49" y="14" width="202" height="382" rx="29" fill="#3a3d48"/>
+ <rect x="58" y="24" width="184" height="362" rx="22" fill="#ffffff"/>
+ <rect x="110" y="30" width="80" height="12" rx="6" fill="#16171d"/>
+ <rect x="58" y="48" width="184" height="30" fill="#4285f4"/>
+ <text x="70" y="68" fill="#fff" font-family="Rubik,sans-serif" font-size="13" font-weight="700">Вправа 15</text>
+ <text x="72" y="104" fill="#e5322d" font-family="Arial,sans-serif" font-size="13" font-style="italic">Україна — найбільша</text>
+ <text x="72" y="122" fill="#e5322d" font-family="Arial,sans-serif" font-size="13" font-style="italic">за площею країна…</text>
+ <rect x="70" y="134" width="76" height="20" fill="#a8c7fa"/>
+ <text x="72" y="149" fill="#16171d" font-family="Georgia,serif" font-size="14" text-decoration="underline">Територію</text>
+ <circle cx="70" cy="156" r="5" fill="#1a73e8"/><circle cx="146" cy="132" r="5" fill="#1a73e8"/>
+ <text x="150" y="149" fill="#16171d" font-family="Georgia,serif" font-size="14">України…</text>
+ <rect x="70" y="164" width="168" height="20" fill="#fde047"/>
+ <text x="72" y="179" fill="#16171d" font-family="Arial,sans-serif" font-size="13" font-weight="700">Державними символами</text>
+ <text x="72" y="208" fill="#16171d" font-family="Arial,sans-serif" font-size="16">H<tspan font-size="10" dy="4">2</tspan><tspan dy="-4">O   A</tspan><tspan font-size="10" dy="-6">2</tspan><tspan dy="6">+B</tspan><tspan font-size="10" dy="-6">2</tspan></text>
+ <rect x="58" y="300" width="184" height="86" fill="#f1f3f4"/>
+ <path d="M58 300h184v64a22 22 0 0 1-22 22H80a22 22 0 0 1-22-22z" fill="#f1f3f4"/>
+ <g font-family="Arial,sans-serif" font-size="18" fill="#16171d" text-anchor="middle">
+  <rect x="70" y="314" width="34" height="34" rx="8" fill="#d3e3fd"/><text x="87" y="337" font-weight="700">B</text>
+  <rect x="110" y="314" width="34" height="34" rx="8" fill="#fff"/><text x="127" y="337" font-style="italic">I</text>
+  <rect x="150" y="314" width="34" height="34" rx="8" fill="#fff"/><text x="167" y="337" text-decoration="underline">U</text>
+  <rect x="190" y="314" width="34" height="34" rx="8" fill="#fff"/><text x="207" y="337" fill="#e5322d" font-weight="700">A</text>
+ </g>
+ <text x="70" y="370" fill="#5b5e6b" font-family="Rubik,sans-serif" font-size="11">Arial · 12 · курсив</text>
+</svg>
+</div></header>
+<nav id="nav" class="scroll" aria-label="Кроки"><div><a href="#s1">1. Теорія</a><a href="#s2">2. Документ</a><a href="#s3">3. Копіювання</a><a href="#s4">4. Форматування</a><a href="#s5">5. Звіт</a></div></nav>
+<section id="s1" class="band"><div class="in">
+ <span class="tag">Крок 1 · теорія</span>
+ <h2>Фрагмент тексту і властивості символів</h2>
+ <p class="def"><b>Фрагмент тексту</b> — виділена частина тексту: символ, слово, речення чи абзац. Перш ніж щось робити з фрагментом, його треба <b>виділити</b>.</p>
+ <h3>Як виділяти на телефоні</h3>
+ <div class="terms">
+  <div><b>Слово</b>Двічі торкніться слова.</div>
+  <div><b>Кілька слів</b>Виділіть слово і потягніть сині кружечки-маркери.</div>
+  <div><b>Весь текст</b>Утримуйте палець на тексті → «Вибрати все».</div>
+  <div><b>Зняти виділення</b>Торкніться будь-де в тексті.</div>
+ </div>
+ <h3>Що можна зробити з виділеним фрагментом</h3>
+ <div class="terms">
+  <div><b>Копіювати</b>Фрагмент лишається на місці, а його копія потрапляє в буфер обміну.</div>
+  <div><b>Вирізати</b>Фрагмент зникає з тексту, але зберігається в буфері обміну.</div>
+  <div><b>Вставити</b>Фрагмент з буфера обміну з’являється там, де стоїть курсор.</div>
+  <div><b>Видалити</b>Фрагмент зникає і в буфер обміну <b>не</b> потрапляє.</div>
+ </div>
+ <p><b>Буфер обміну</b> — ділянка пам’яті для тимчасового зберігання даних. На комп’ютері ці дії виконують клавішами Ctrl+C, Ctrl+X, Ctrl+V, а на телефоні — через меню, яке з’являється над виділеним фрагментом.</p>
+ <h3>Помилки бувають трьох видів</h3>
+ <div class="terms">
+  <div><b>Зайвий символ</b>Його видаляють.</div>
+  <div><b>Пропущений символ</b>Його вставляють: ставлять курсор і вводять.</div>
+  <div><b>Неправильний символ</b>Його замінюють: видаляють і вводять правильний.</div>
+ </div>
+ <h3>Властивості символів</h3>
+ <p>Символ має <b>шрифт</b> (Arial, Times New Roman…), <b>розмір</b> (у пунктах, пт), <b>накреслення</b> (<b>жирний</b>, <i>курсив</i>, <u>підкреслений</u>), <b>колір</b>, а ще ефекти: <s>закреслений</s>, надрядковий (A<sup>2</sup>) і підрядковий (H<sub>2</sub>O) знаки. Властивості можна змінити одразу для всіх символів виділеного фрагмента.</p>
+ <p class="mute">У Word є ще міжсимвольний інтервал (розріджений чи ущільнений текст). У Google Документах його немає, тому замість нього ми використаємо колір виділення.</p>
+ <div class="quiz" id="quiz1"></div>
+</div></section>
+<section id="s2" class="band alt"><div class="in">
+ <span class="tag">Крок 2 · документ і виправлення помилок</span>
+ <h2>Створіть документ і виправте помилки</h2>
+ <ol class="steps">
+  <li>Відкрийте <b>Google Документи</b>, натисніть <b>«+»</b> → «Новий документ». Щоб змінити назву, торкніться «Документ без назви» вгорі (або в списку документів ⋮ → «Перейменувати») і назвіть його <b>«Вправа 15 Прізвище»</b>.</li>
+  <li>Скопіюйте текст кнопкою нижче й вставте його в документ: утримуйте палець на порожньому місці → «Вставити».
+   <div class="task" style="margin:10px 0"><p id="src" style="white-space:pre-line;margin:0 0 10px"></p><button type="button" id="cpsrc" style="background:var(--rec);color:#fff;border:0;padding:8px 18px;font-weight:700">Скопіювати текст</button></div></li>
+  <li>В останньому рядку <b>«Піссля відкриальних лапук»</b> є три помилки. Виправте їх, щоб вийшло «Після відкривальних лапок»: <b>видаліть</b> зайву «с», <b>вставте</b> пропущену «в», <b>замініть</b> «у» на «о».</li>
+  <li>Тепер видаліть цей рядок повністю: виділіть його і натисніть клавішу видалення.</li>
+ </ol>
+</div></section>
+<section id="s3" class="band"><div class="in">
+ <span class="tag">Крок 3 · копіювання і переміщення</span>
+ <h2>Покопіюйте та попереміщуйте речення</h2>
+ <ol class="steps">
+  <li><b>Копіювання.</b> Виділіть перше речення → «Копіювати». Поставте курсор у кінець тексту, натисніть Enter → «Вставити». Тепер перше речення є і на початку, і в кінці.</li>
+  <li><b>Скасування.</b> Натисніть стрілку «Скасувати» ↶ угорі — копія зникне.</li>
+  <li><b>Переміщення.</b> Виділіть третє речення → <b>«Вирізати»</b>. Поставте курсор на початок тексту → «Вставити». Речення переїхало нагору.</li>
+  <li>Поверніть речення на місце (так само: вирізати → вставити), щоб порядок став як спочатку.</li>
+ </ol>
+ <div class="warn">Запам’ятайте: «Вирізати» ≠ «Видалити». Вирізаний текст можна вставити деінде, а видалений — ні (лише скасувати дію).</div>
+</div></section>
+<section id="s4" class="band alt"><div class="in">
+ <span class="tag">Крок 4 · форматування (вправа 15)</span>
+ <h2>Змініть властивості символів</h2>
+ <p>Форматування на телефоні: виділіть текст → натисніть значок <b>«A»</b> з рисками вгорі екрана (Формат) → вкладка <b>«Текст»</b>. Там є B (жирний), I (курсив), U (підкреслений), S (закреслений), шрифт, розмір, колір тексту, колір виділення, x² і x₂.</p>
+ <ol class="steps">
+  <li><b>Сторінка.</b> ⋮ (три крапки) → «Налаштування сторінки» → «Орієнтація» → <b>альбомна</b>.</li>
+  <li><b>Перше речення:</b> шрифт <b>Arial</b>, розмір <b>12</b>, <i>курсив</i>, колір <b style="color:#e5322d">червоний</b>.</li>
+  <li><b>Друге речення:</b> шрифт <b>Times New Roman</b>, розмір <b>14</b>, <u>підкреслений</u>.</li>
+  <li><b>Третє речення:</b> розмір <b>14</b>, <b>жирний</b>, колір виділення — <span style="background:#fde047;color:#16171d">жовтий</span> (замість міжсимвольного інтервалу з підручника).</li>
+  <li><b>Бонус-формули:</b> у новому рядку надрукуйте <b>H2O</b> і <b>A2+B2=C2</b>. Виділіть «2» у H2O → <b>x₂</b> (підрядковий). У другій формулі кожну «2» зробіть <b>x²</b> (надрядковою). Має вийти H₂O і A²+B²=C².</li>
+ </ol>
+ <p class="mute">Документ зберігається сам. Не видаляйте його: такі навички знадобляться на практичній роботі.</p>
+ <div class="quiz" id="quiz2"></div>
+</div></section>
+<section id="s5" class="band alt"><div class="in">
+ <span class="tag">Крок 5 · звіт</span>
+ <h2>Заповніть звіт і надішліть учителю</h2>
+ 
+ 
+ <form class="form" id="f">
+  <fieldset class="wide"><legend>Учень</legend>
+   <div class="row"><div><label for="nm">Прізвище та ім’я</label><input id="nm" autocomplete="name"></div><div><label for="cl">Клас</label><input id="cl" placeholder="8-А"></div></div>
+  </fieldset>
+  <fieldset><legend>Прогрес</legend>
+   
+   <p class="mute" style="font-size:15px;margin:14px 0 0">Виконано пунктів: <b id="cnt">0</b></p>
+  </fieldset>
+  <fieldset class="chk"><legend>Що я зробив(-ла)</legend><div id="chk"></div></fieldset>
+  <fieldset class="wide"><legend>Відповіді</legend><label for="a1">1. Чим вирізання відрізняється від видалення?</label><textarea id="a1" rows="4"></textarea><label for="a2">2. Які властивості символів ви змінювали і як це зробити на телефоні?</label><textarea id="a2" rows="4"></textarea></fieldset>
+ </form>
+ <p id="msg" aria-live="polite" style="margin-top:16px"></p>
+ <button id="send" type="button">Надіслати звіт учителю</button><button id="copy" type="button">Скопіювати звіт</button>
+ <p class="mute" id="sendhint" style="font-size:15px">Якщо кнопка не спрацює, скопіюйте звіт і надішліть учителю у Viber.</p>
+ <div id="out" aria-live="polite"></div>
+</div></section>
+<footer class="band mute" style="padding-block:24px;font-size:15px"><div class="in">За підручником: Інформатика, 5 клас, О. О. Бондаренко та ін., «Ранок», 2023, § 15, вправа 15. Відгук на роботу — на сторінці <a href="../../check/">«Мої результати»</a>.</div></footer>
+
+<script src="../../assets/config.js"></script>
+<script>
+{
+const C={"lesson": "5-15-formatuvannia", "key": "v5-l15", "title": "Інформатика, 5 клас. § 15. Редагування та форматування символів", "inputs": ["nm", "cl", "a1", "a2"], "answers": [{"id": "a1", "field": "Відповідь 1"}, {"id": "a2", "field": "Відповідь 2"}], "chk": ["створено документ «Вправа 15»", "виправлено помилки в реченні", "скопійовано й переміщено речення", "альбомна орієнтація", "перше речення: Arial 12 курсив червоний", "друге речення: Times New Roman 14 підкреслений", "третє речення: 14 жирний з жовтим виділенням", "H₂O і A²+B²=C²"], "quizzes": [{"id": "quiz1", "items": [{"q": "Що треба зробити з фрагментом тексту перед копіюванням?", "a": ["Виділити його", "Видалити його", "Змінити шрифт"], "r": 0, "e": "Будь-яка дія з фрагментом починається з виділення."}, {"q": "Чим вирізання відрізняється від видалення?", "a": ["Нічим", "Вирізаний фрагмент зберігається в буфері обміну", "Видалений фрагмент можна вставити деінде"], "r": 1, "e": "Вирізаний фрагмент потім можна вставити, а видалений — ні."}, {"q": "Що з переліченого — властивість символу?", "a": ["Орієнтація сторінки", "Розмір шрифту", "Кількість абзаців"], "r": 1, "e": "Шрифт, розмір, накреслення, колір — властивості символу."}]}, {"id": "quiz2", "items": [{"q": "Як правильно записати формулу води: H₂O?", "a": ["Зробити «2» підрядковим знаком", "Зробити «2» надрядковим знаком", "Зробити «2» жирним"], "r": 0, "e": "Підрядковий знак опускає символ униз."}, {"q": "У яких одиницях вимірюють розмір шрифту?", "a": ["У сантиметрах", "У пікселях екрана", "У пунктах (пт)"], "r": 2, "e": "1 пт ≈ 0,376 мм."}, {"q": "Яка кнопка робить текст жирним у Google Документах?", "a": ["I", "B", "U"], "r": 1, "e": "B — bold (жирний), I — italic (курсив), U — underline (підкреслений)."}]}]};
+const REPORT_URL=window.REPORT_URL||'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const first={};try{Object.assign(first,JSON.parse(localStorage.getItem(C.key+'-q')||'{}'))}catch(e){}
+const NQ=C.quizzes.reduce((a,q)=>a+q.items.length,0);
+function quiz(id,data){
+ const box=$(id);
+ box.innerHTML='<h3>Перевірте себе</h3>'+data.map((x,i)=>'<div class="q" data-i="'+i+'"><p>'+esc(x.q)+'</p>'+x.a.map((o,j)=>'<button type="button" data-j="'+j+'">'+esc(o)+'</button>').join('')+'<div class="fb"></div></div>').join('');
+ box.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const q=b.closest('.q'),x=data[+q.dataset.i],j=+b.dataset.j;
+  const k=id+'-'+q.dataset.i;if(!(k in first)){first[k]=j===x.r;try{localStorage.setItem(C.key+'-q',JSON.stringify(first))}catch(e){}}
+  q.querySelectorAll('button').forEach(k=>k.classList.remove('r','w'));
+  b.classList.add(j===x.r?'r':'w');
+  q.querySelector('.fb').textContent=j===x.r?'Правильно. '+x.e:'Ще раз подумайте.';
+ });
+}
+C.quizzes.forEach(q=>quiz(q.id,q.items));
+$('chk').innerHTML=C.chk.map((c,i)=>'<label><input type="checkbox" id="c'+i+'"> '+esc(c)+'</label>').join('');
+const ids=C.inputs;
+try{const s=JSON.parse(localStorage.getItem(C.key)||'{}');ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});(s.chk||[]).forEach(i=>{const c=$('c'+i);if(c)c.checked=true})}catch(e){}
+const used=()=>C.chk.map((c,i)=>$('c'+i).checked?i:-1).filter(i=>i>=0);
+function upd(){
+ try{const s={chk:used()};ids.forEach(i=>s[i]=$(i).value);localStorage.setItem(C.key,JSON.stringify(s))}catch(e){}
+ $('cnt').textContent=used().length+' з '+C.chk.length;
+ if($('lnk')){const l=$('lnk').value.trim();
+ $('lnkw').textContent=l&&!/^https:\/\/(drive|docs)\.google\.com\//.test(l)?'Схоже, це не посилання на Google Диск. Перевірте його.':'';}
+}
+$('f').addEventListener('input',upd);$('f').addEventListener('change',upd);$('f').addEventListener('submit',e=>e.preventDefault());upd();
+function myCode(){let c='';try{c=localStorage.getItem('student-code')||''}catch(e){}
+ if(!/^[A-Z0-9]{6}$/.test(c)){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(6));c=[...r].map(x=>A[x%32]).join('');try{localStorage.setItem('student-code',c)}catch(e){}}
+ return c}
+function parts(){
+ const v=i=>$(i).value.trim()||'—';
+ const n=Object.keys(first).length,ok=Object.values(first).filter(Boolean).length;
+ const f={'Клас':v('cl'),'ПІ':v('nm')};
+ if($('lnk'))f[C.linkField||'Посилання на ролик']=v('lnk');
+ Object.assign(f,{'Виконано':used().map(i=>C.chk[i]).join('; ')||'—',
+  'Тест':ok+' з '+NQ+' з першої спроби'+(n<NQ?' (відповідей: '+n+')':'')});
+ C.answers.forEach(a=>f[a.field]=v(a.id));
+ return f;
+}
+if(!REPORT_URL){$('send').hidden=true;$('sendhint').hidden=true}
+$('send').addEventListener('click',async()=>{
+ if(!$('nm').value.trim()||!$('cl').value.trim()){$('msg').style.color='';$('msg').textContent='Вкажіть прізвище, ім’я та клас угорі звіту.';$('nm').focus();return}
+ const fields=parts(),b=$('send');
+ b.disabled=true;b.textContent='Надсилаю…';$('msg').textContent='';
+ try{
+  await fetch(REPORT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({lesson:C.lesson,code:myCode(),fields})});
+  const t=new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});
+  $('msg').style.color='var(--ok)';$('msg').innerHTML='Звіт надіслано о '+t+'. Ваш код: <b>'+myCode()+'</b> — запишіть його. Оцінка й відгук з’являться на сторінці <a href="../../check/">«Мої результати»</a> після перевірки.';b.textContent='Надіслати ще раз';
+ }catch(e){$('msg').style.color='';$('msg').textContent='Не вдалося надіслати. Перевірте інтернет або скопіюйте звіт і надішліть у Viber.';b.textContent='Надіслати звіт учителю'}
+ b.disabled=false;
+});
+function report(){const f=parts();return [C.title,'Учень: '+f['ПІ']+', '+f['Клас'],''].concat(Object.keys(f).filter(k=>k!=='ПІ'&&k!=='Клас').map(k=>k+': '+f[k])).join('\n')}
+$('copy').addEventListener('click',async()=>{
+ const t=report();$('out').textContent=t;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопійовано ✓'}
+ catch(e){$('copy').textContent='Виділіть текст нижче і скопіюйте';const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ setTimeout(()=>$('copy').textContent='Скопіювати звіт',2500);
+});
+}
+</script>
+
+<script>
+{
+const T="Україна — найбільша за площею країна Європи.\nТериторію України омивають Чорне та Азовське моря.\nДержавними символами України є Гімн, Прапор і малий Герб.\nПіссля відкриальних лапук";
+document.getElementById('src').textContent=T;
+document.getElementById('cpsrc').addEventListener('click',async e=>{
+ try{await navigator.clipboard.writeText(T);e.target.textContent='Скопійовано ✓'}
+ catch(err){e.target.textContent='Виділіть текст вище і скопіюйте';const r=document.createRange();r.selectNodeContents(document.getElementById('src'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ setTimeout(()=>e.target.textContent='Скопіювати текст',2500);
+});
+}
+</script>
+</body>
+</html>
